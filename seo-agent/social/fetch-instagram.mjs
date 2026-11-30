@@ -48,7 +48,10 @@ const known = new Set([
   ...fs.readFileSync(path.join(HERE, "known-codes.txt"), "utf8").split(/\s+/).filter(Boolean),
 ]);
 
+// Same Chromium build for the login window and the hidden daily run: the separate headless build
+// encrypts cookies differently on macOS, can't read the saved login and throws it away.
 const context = await chromium.launchPersistentContext(PROFILE, {
+  channel: "chromium",
   headless: !args.has("--login"),
   userAgent: UA,
   viewport: { width: 1280, height: 900 },
