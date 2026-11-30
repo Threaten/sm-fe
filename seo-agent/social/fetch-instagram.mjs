@@ -99,7 +99,7 @@ async function save(url, file) {
 try {
   await page.goto(`https://www.instagram.com/${USER}/`, { waitUntil: "domcontentloaded" });
   await wait(3000);
-  if ((await page.locator('a[href*="/accounts/login"]').count()) > 0 && (await page.locator('a[href="/direct/inbox/"]').count()) === 0) {
+  if (!(await context.cookies("https://www.instagram.com")).some((c) => c.name === "sessionid")) {
     throw new Error("Not logged in to Instagram on this Mac: run  node fetch-instagram.mjs --login");
   }
 
