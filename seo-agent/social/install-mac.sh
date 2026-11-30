@@ -8,7 +8,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 NODE="$(command -v node)" || { echo "node is not installed"; exit 1; }
 cd "$HERE"
 echo "1/4 Installing Playwright (one time, about 150 MB)..."
-npm install --no-fund --no-audit --silent
+npm install --no-fund --no-audit --silent playwright@latest
 npx --yes playwright install chromium
 echo "2/4 Checking the server connection (no password should be asked)..."
 ssh -o BatchMode=yes -o ConnectTimeout=20 ubuntu@139.99.68.72 'mkdir -p /home/ubuntu/.seo-agent/state/social && echo ok' \
