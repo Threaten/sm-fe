@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Khóa Học Bartender Cơ Bản tại TP.HCM | Skill & Mix",
-    "description": "Khóa học bartender cơ bản tại TP.HCM dành cho người mới bắt đầu: 2 tháng, lớp tối đa 6 học viên, thực hành trực tiếp tại quầy bar cùng giảng viên đang làm nghề.",
+    "description": "Khóa học bartender cơ bản tại TP.HCM dành cho người mới bắt đầu: 15 buổi, lớp quy mô nhỏ, thực hành trực tiếp tại quầy bar cùng giảng viên đang làm nghề.",
     "noIndex": false
   },
   "outcomes": [
@@ -29,5 +29,9 @@
       "id": "6af5fb69613e18315ed60d66",
       "title": "Giấy chứng nhận hoàn thành khóa học"
     }
-  ]
+  ],
+  "duration": "15 buổi (3 buổi/tuần, mỗi buổi 3 giờ)",
+  "classSize": "Lớp nhỏ, giới hạn số lượng học viên",
+  "schedule": "Thứ 2/4/6 09:30–12:30 hoặc Thứ 3/5/7 13:00–16:00",
+  "price": "6999000"
 }

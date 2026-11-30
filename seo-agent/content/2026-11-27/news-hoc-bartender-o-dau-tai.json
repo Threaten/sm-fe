@@ -163,7 +163,7 @@
             },
             {
               "type": "text",
-              "text": ", mỗi lớp có tối đa 6 học viên. Con số này cho phép giảng viên theo sát quá trình thực hành của từng người ngay trong buổi học. Khi so sánh giữa các cơ sở, bạn nên hỏi cụ thể mỗi lớp có bao nhiêu học viên và có bao nhiêu giảng viên đứng lớp.",
+              "text": ", số lượng học viên mỗi lớp được giới hạn để giảng viên theo sát quá trình thực hành của từng người ngay trong buổi học. Khi so sánh giữa các cơ sở, bạn nên hỏi cụ thể mỗi lớp có bao nhiêu học viên và có bao nhiêu giảng viên đứng lớp.",
               "format": 0,
               "detail": 0,
               "mode": "normal",
@@ -309,7 +309,7 @@
           "children": [
             {
               "type": "text",
-              "text": "Tại Skill & Mix, khóa cơ bản kéo dài 2 tháng (8 tuần), khóa nâng cao kéo dài 6 tuần, còn Flair Bartending và Bar Skill mỗi khóa gồm 8 buổi. Nếu bạn muốn tìm hiểu kỹ hơn về thời gian học, vui lòng tham khảo bài viết ",
+              "text": "Tại Skill & Mix, khóa cơ bản gồm 15 buổi (3 buổi mỗi tuần, mỗi buổi 3 giờ), khóa nâng cao kéo dài 6 tuần, Bar Skill gồm 5 buổi và Flair Bartending gồm 8 buổi học theo hình thức 1 kèm 1. Nếu bạn muốn tìm hiểu kỹ hơn về thời gian học, vui lòng tham khảo bài viết ",
               "format": 0,
               "detail": 0,
               "mode": "normal",

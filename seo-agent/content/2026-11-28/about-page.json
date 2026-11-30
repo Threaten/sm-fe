@@ -2,7 +2,7 @@
   "intro": {
     "eyebrow": "Về Skill & Mix",
     "title": "TRUNG TÂM ĐÀO TẠO BARTENDER TẠI TP.HCM",
-    "copy": "Skill & Mix đào tạo bartender theo định hướng thực hành: học viên học trực tiếp tại quầy bar, trong lớp có tối đa 6 học viên, cùng giảng viên là những bartender đang làm việc trong ngành.",
+    "copy": "Skill & Mix đào tạo bartender theo định hướng thực hành: học viên học trực tiếp tại quầy bar, trong những lớp học giới hạn số lượng học viên, cùng giảng viên là những bartender đang làm việc trong ngành.",
     "accent": "red"
   },
   "story": {
@@ -24,7 +24,7 @@
       },
       {
         "title": "Lớp học quy mô nhỏ",
-        "copy": "Mỗi lớp có tối đa 6 học viên, giúp giảng viên theo sát và điều chỉnh thao tác cho từng người.",
+        "copy": "Số lượng học viên mỗi lớp được giới hạn, giúp giảng viên theo sát và điều chỉnh thao tác cho từng người.",
         "id": "6af5a33ebb3db09bee302c35"
       },
       {
@@ -42,7 +42,7 @@
   "marquee": "Thực hành tại quầy / Lớp học nhỏ / Giảng viên đang làm nghề",
   "seo": {
     "title": "Về Skill & Mix – Trung Tâm Đào Tạo Bartender TP.HCM",
-    "description": "Skill & Mix đào tạo bartender tại TP.HCM theo định hướng thực hành: lớp tối đa 6 học viên, giảng viên đang làm nghề, hỗ trợ kết nối việc làm.",
+    "description": "Skill & Mix đào tạo bartender tại TP.HCM theo định hướng thực hành: lớp học quy mô nhỏ, giảng viên đang làm nghề, hỗ trợ kết nối việc làm.",
     "noIndex": false
   }
 }

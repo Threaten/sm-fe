@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Khóa Học Flair Bartender tại TP.HCM | Skill & Mix",
-    "description": "Khóa học flair bartending tại TP.HCM: 8 buổi luyện tập kỹ thuật biểu diễn, kiểm soát chai và dụng cụ, xây dựng phong cách biểu diễn riêng.",
+    "description": "Khóa học flair bartending 1 kèm 1 tại TP.HCM: 8 buổi luyện tập kỹ thuật biểu diễn, kiểm soát chai và dụng cụ, xây dựng phong cách biểu diễn riêng.",
     "noIndex": false
   },
   "outcomes": [
@@ -17,5 +17,8 @@
       "id": "6af5fc9e613e18315ed60d6d",
       "title": "Một tiết mục biểu diễn ngắn mang phong cách riêng"
     }
-  ]
+  ],
+  "duration": "8 buổi",
+  "classSize": "1 kèm 1",
+  "schedule": "Thứ 2/4/6, 13:00–16:00"
 }

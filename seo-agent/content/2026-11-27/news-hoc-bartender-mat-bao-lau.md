@@ -1,13 +1,13 @@
-Với người bắt đầu từ con số 0, khóa Bartender Cơ Bản tại Skill & Mix kéo dài 2 tháng. Tuy nhiên, thời gian để hoàn thành một khóa học và thời gian để làm việc thành thạo tại quầy bar là hai mốc khác nhau. Khoảng cách giữa hai mốc này phụ thuộc vào mục tiêu nghề nghiệp, nền tảng ban đầu và mức độ luyện tập của mỗi người. Bài viết dưới đây giới thiệu thời lượng của từng khóa học và phân tích các yếu tố quyết định thời gian học bartender.
+Với người bắt đầu từ con số 0, khóa Bartender Cơ Bản tại Skill & Mix gồm 15 buổi, mỗi buổi 3 giờ, học 3 buổi mỗi tuần. Tuy nhiên, thời gian để hoàn thành một khóa học và thời gian để làm việc thành thạo tại quầy bar là hai mốc khác nhau. Khoảng cách giữa hai mốc này phụ thuộc vào mục tiêu nghề nghiệp, nền tảng ban đầu và mức độ luyện tập của mỗi người. Bài viết dưới đây giới thiệu thời lượng của từng khóa học và phân tích các yếu tố quyết định thời gian học bartender.
 
 ## Thời lượng các khóa học tại Skill & Mix
 
 Mỗi khóa học tại Skill & Mix có thời lượng và đối tượng khác nhau:
 
-- [Bartender Cơ Bản](/courses/bartender-co-ban): 2 tháng (8 tuần), dành cho người chưa có kinh nghiệm pha chế.
+- [Bartender Cơ Bản](/courses/bartender-co-ban): 15 buổi, mỗi buổi 3 giờ, dành cho người chưa có kinh nghiệm pha chế.
 - [Bartender Nâng Cao](/courses/bartender-nang-cao): 6 tuần, dành cho học viên đã có nền tảng.
-- [Flair Bartending](/courses/flair-bartending): 8 buổi thực hành.
-- [Bar Skill](/courses/bar-skill): 8 buổi thực hành.
+- [Flair Bartending](/courses/flair-bartending): 8 buổi, học 1 kèm 1 cùng giảng viên.
+- [Bar Skill](/courses/bar-skill): 5 buổi thực hành.
 - [Học 1 kèm 1](/courses/mot-kem-mot): thời lượng xây dựng theo mục tiêu và lịch học của từng học viên.
 
 Đối với người mới, lộ trình phổ biến là hoàn thành khóa cơ bản trước, sau đó lựa chọn khóa nâng cao hoặc các khóa chuyên đề tùy theo định hướng phát triển.
@@ -28,17 +28,17 @@ Người đã từng làm phục vụ hoặc làm việc tại quán cà phê th
 
 ## Lộ trình học bartender theo từng giai đoạn
 
-### Giai đoạn 1: Xây dựng nền tảng (2 tháng)
+### Giai đoạn 1: Xây dựng nền tảng (15 buổi)
 
-Đây là giai đoạn quan trọng nhất. Học viên làm quen với dụng cụ quầy bar, các kỹ thuật shake, stir, build, muddle, kiến thức về các dòng rượu nền và quy trình vận hành một quầy bar từ lúc mở quầy đến khi đóng quầy. Mỗi lớp có tối đa 6 học viên, giúp giảng viên theo sát thao tác của từng người. Thông tin chi tiết được trình bày tại trang [khóa học bartender cơ bản TP.HCM](/courses/bartender-co-ban).
+Đây là giai đoạn quan trọng nhất. Học viên làm quen với dụng cụ quầy bar, các kỹ thuật shake, stir, build, muddle, kiến thức về các dòng rượu nền và quy trình vận hành một quầy bar từ lúc mở quầy đến khi đóng quầy. Số lượng học viên mỗi lớp được giới hạn, giúp giảng viên theo sát thao tác của từng người. Thông tin chi tiết được trình bày tại trang [khóa học bartender cơ bản TP.HCM](/courses/bartender-co-ban).
 
 ### Giai đoạn 2: Nâng cao chuyên môn (6 tuần)
 
 Sau khi đã có nền tảng vững vàng, học viên có thể tiếp tục với khóa nâng cao để tìm hiểu sâu hơn về mixology, các kỹ thuật như infusion và smoke, phương pháp xây dựng menu cocktail signature, cùng các kỹ năng quản lý như tính giá vốn và kiểm soát chi phí quầy bar.
 
-### Giai đoạn 3: Chuyên đề theo định hướng (8 buổi)
+### Giai đoạn 3: Chuyên đề theo định hướng
 
-Tùy theo định hướng phát triển, học viên có thể lựa chọn Flair Bartending nếu quan tâm đến phong cách biểu diễn, hoặc Bar Skill nếu muốn rèn luyện tốc độ, độ chính xác và sự gọn gàng khi làm việc trong giờ cao điểm.
+Tùy theo định hướng phát triển, học viên có thể lựa chọn Flair Bartending (8 buổi, 1 kèm 1) nếu quan tâm đến phong cách biểu diễn, hoặc Bar Skill (5 buổi) nếu muốn rèn luyện tốc độ, độ chính xác và sự gọn gàng khi làm việc trong giờ cao điểm.
 
 ## Giải pháp cho người có lịch học hạn chế
 

@@ -1,4 +1,4 @@
-Pha chế đúng công thức mới là bước đầu. Trong môi trường làm việc thực tế, bartender còn cần thao tác nhanh, đong chính xác và giữ quầy gọn gàng ngay cả trong giờ cao điểm. Bar Skill là khóa học 8 buổi tập trung rèn luyện chính những kỹ năng này.
+Pha chế đúng công thức mới là bước đầu. Trong môi trường làm việc thực tế, bartender còn cần thao tác nhanh, đong chính xác và giữ quầy gọn gàng ngay cả trong giờ cao điểm. Bar Skill là khóa học 5 buổi tập trung rèn luyện chính những kỹ năng này.
 
 Mỗi buổi học tập trung vào một nhóm thao tác: sử dụng shaker, jigger, pour và bar spoon, cùng các kỹ thuật rolling, shaking và chill glass. Học viên thực hành lặp lại tại quầy bar cho đến khi thao tác trở nên thuần thục, trong khi giảng viên điều chỉnh những chi tiết như góc rót, tư thế cầm dụng cụ và cách sắp xếp quầy. Ở các buổi sau, những thao tác riêng lẻ được kết hợp thành một quy trình pha chế liền mạch, giúp học viên đong chuẩn hơn, giảm hao hụt nguyên liệu và xử lý tốt khi lượng order tăng cao.
 

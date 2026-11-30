@@ -10,7 +10,7 @@ Vì vậy, tiêu chí đầu tiên là tỷ lệ giữa lý thuyết và thực 
 
 Số lượng học viên ảnh hưởng trực tiếp đến mức độ hướng dẫn mà mỗi người nhận được. Trong một lớp đông, giảng viên khó có thể quan sát và điều chỉnh tư thế tay, góc rót hay nhịp lắc của từng học viên. Những lỗi nhỏ nếu không được sửa sớm sẽ trở thành thói quen và rất khó điều chỉnh về sau.
 
-Tại [khóa Bartender Cơ Bản của Skill & Mix](/courses/bartender-co-ban), mỗi lớp có tối đa 6 học viên. Con số này cho phép giảng viên theo sát quá trình thực hành của từng người ngay trong buổi học. Khi so sánh giữa các cơ sở, bạn nên hỏi cụ thể mỗi lớp có bao nhiêu học viên và có bao nhiêu giảng viên đứng lớp.
+Tại [khóa Bartender Cơ Bản của Skill & Mix](/courses/bartender-co-ban), số lượng học viên mỗi lớp được giới hạn để giảng viên theo sát quá trình thực hành của từng người ngay trong buổi học. Khi so sánh giữa các cơ sở, bạn nên hỏi cụ thể mỗi lớp có bao nhiêu học viên và có bao nhiêu giảng viên đứng lớp.
 
 ## 3. Kinh nghiệm thực tế của giảng viên
 
@@ -22,7 +22,7 @@ Giảng viên của Skill & Mix là những bartender đang làm việc trong ng
 
 Một cơ sở đào tạo uy tín cần cho học viên biết rõ mình sẽ học những gì, trong thời gian bao lâu và có thể học tiếp như thế nào sau khi hoàn thành. Lộ trình rõ ràng giúp bạn chủ động sắp xếp thời gian và chi phí, đồng thời đánh giá được khóa học có phù hợp với mục tiêu của mình hay không.
 
-Tại Skill & Mix, khóa cơ bản kéo dài 2 tháng (8 tuần), khóa nâng cao kéo dài 6 tuần, còn Flair Bartending và Bar Skill mỗi khóa gồm 8 buổi. Nếu bạn muốn tìm hiểu kỹ hơn về thời gian học, vui lòng tham khảo bài viết [học bartender mất bao lâu](/news/hoc-bartender-mat-bao-lau-lo-trinh-tu-co-ban-den-nang-cao).
+Tại Skill & Mix, khóa cơ bản gồm 15 buổi (3 buổi mỗi tuần, mỗi buổi 3 giờ), khóa nâng cao kéo dài 6 tuần, Bar Skill gồm 5 buổi và Flair Bartending gồm 8 buổi học theo hình thức 1 kèm 1. Nếu bạn muốn tìm hiểu kỹ hơn về thời gian học, vui lòng tham khảo bài viết [học bartender mất bao lâu](/news/hoc-bartender-mat-bao-lau-lo-trinh-tu-co-ban-den-nang-cao).
 
 ## 5. Tư vấn và học thử trước khi đăng ký
 

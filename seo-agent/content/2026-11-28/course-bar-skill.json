@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Khóa Học Bar Skill – Kỹ Năng Quầy Bar tại TP.HCM | Skill & Mix",
-    "description": "Khóa học Bar Skill tại TP.HCM: 8 buổi rèn luyện thao tác với dụng cụ, tốc độ, độ chính xác và quy trình làm việc liền mạch trong giờ cao điểm.",
+    "description": "Khóa học Bar Skill tại TP.HCM: 5 buổi rèn luyện thao tác với dụng cụ, tốc độ, độ chính xác và quy trình làm việc liền mạch trong giờ cao điểm.",
     "noIndex": false
   },
   "outcomes": [
@@ -17,5 +17,9 @@
       "id": "6af5fd09613e18315ed60d70",
       "title": "Đong chính xác, giảm hao hụt nguyên liệu"
     }
-  ]
+  ],
+  "duration": "5 buổi",
+  "classSize": "Lớp nhỏ, giới hạn số lượng học viên",
+  "schedule": "Thứ 3/5/7, 13:00–16:00",
+  "price": "2999999"
 }
