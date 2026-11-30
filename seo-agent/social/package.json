@@ -1,0 +1,9 @@
+{
+  "name": "skillmix-social-fetch",
+  "private": true,
+  "type": "module",
+  "description": "Daily Instagram fetch for the Skill & Mix SEO agent (runs on the owner's Mac).",
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

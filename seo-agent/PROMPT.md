@@ -65,6 +65,30 @@ Keyword → page map (one main keyword per page; never make two pages compete fo
 4. Do the tasks. Verify each on the live site afterwards (audit.mjs page <url>).
 5. Append a short entry to `state/journal.md`: date, measurements, what you changed (URLs, commit hashes, CMS doc ids), what to do next. Keep it factual. Add anything only the owner can do to `state/owner-todo.md` (deduplicate; don't repeat items already listed).
 
+## Material from the academy's Instagram (owner decision 2026-12-01)
+The owner's Mac fetches new Instagram posts once a day (caption, date, reel video, cover photo) into
+`state/social/`. Every run, `node <tools>/social.mjs list` shows the posts you haven't used yet. For each one:
+- Educational posts (techniques, tools, spirits, cocktails, careers): use them as the source for an article
+  in the academy's voice (rules below: 600+ words, formal, not a copy of the caption), with the post's video
+  in the article. Add the topic to `state/topics.md` if you won't write it this run.
+- Schedules, fees, events, new instructors: these are owner-published facts. Use them to keep course pages
+  and articles accurate (Facebook/Instagram wins over older website text, except the phone number), and add
+  anything you can't change yourself to `state/owner-todo.md`.
+- Greetings and pure promotions (holidays, "inbox now"): skip; mark them used with note "skipped".
+- Putting media into an article:
+  1. Check it isn't in the CMS already: `GET /api/videos?where[filename][equals]=<file name>&depth=0`
+     (or `/api/media` for photos).
+  2. Upload: `<tools>/upload.sh videos <state>/social/<file>.mp4 "<what the video shows, formal Vietnamese>"`
+     or `<tools>/upload.sh media <state>/social/<file>.jpg "<alt text: what the photo shows>"`. Look at the
+     photo (Read) before writing its alt text.
+  3. In the article's Markdown, put the returned id on a line of its own: `::video <id>` or `::image <id>`
+     (md2lexical turns it into the CMS block). One video near the top; photos where they illustrate a point.
+  4. A course that has no class video yet can get it in "Class photos & videos" (`classMedia`): GET the
+     course first and send the complete list.
+  5. `node <tools>/social.mjs mark <code> "<what you did, with URLs and CMS ids>"`.
+- An article is still at most one per 6 days; an Instagram post doesn't change that. Uploads don't count as
+  CMS writes, the article and course updates do.
+
 ## Article topics (`state/topics.md`)
 Keep a running list of bartender topics in `state/topics.md` (if it is missing, Read the kit's
 `topics.default.md` and Write it there first). Each line: `- [ ] <topic> | <main
