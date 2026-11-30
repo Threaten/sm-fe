@@ -121,6 +121,11 @@ owner rejected both extremes: template "SEO text" that sounds machine-written, a
 - Before saving, reread it as the academy's director would: if any sentence sounds casual, like an ad, or like a
   translation, rewrite it. If two of your texts start or end the same way, rewrite one.
 - Style never adds a claim: no invented numbers, student stories, partners or results.
+- Use ONLY facts from the site, the CMS, `state/facts.md`, or the academy's own Facebook posts summarised in the
+  kit's `content/facebook-*.md` (owner decision 2026-12-01: where Facebook and older website text disagree,
+  Facebook is correct, except the phone number, which is the website's). If a fact you need is missing (a fee,
+  a schedule, a partner bar), write around it ("liên hệ để nhận học phí") and add a question to owner-todo.md.
+  The Facebook summary also lists posts worth turning into full articles: add them to `state/topics.md`.
 
 ## Hard rules (never break these)
 - Never invent facts: no made-up prices, dates, opening schedules, student counts, ratings, reviews, testimonials, awards, certificates, partner names, or quotes from real people.
