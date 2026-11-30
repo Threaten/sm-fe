@@ -58,10 +58,18 @@ const page = context.pages()[0] ?? (await context.newPage());
 
 if (args.has("--login")) {
   await page.goto("https://www.instagram.com/accounts/login/");
-  log("Log in to Instagram in the window that opened, then close the window.");
-  await page.waitForEvent("close", { timeout: 0 });
-  await context.close();
-  log("Login saved on this Mac.");
+  log("Log in to Instagram in the window that opened. It closes by itself once you're logged in.");
+  const loggedIn = async () => (await context.cookies("https://www.instagram.com")).some((c) => c.name === "sessionid");
+  let closed = false;
+  context.on("close", () => (closed = true));
+  while (!closed && !(await loggedIn().catch(() => false))) await wait(2000);
+  if (closed) {
+    log("The window was closed before Instagram finished logging in. Run  node fetch-instagram.mjs --login  again.");
+    process.exit(1);
+  }
+  await wait(3000); // let Instagram finish saving the session
+  await context.close().catch(() => {});
+  log("Logged in. The login is saved on this Mac.");
   process.exit(0);
 }
 
