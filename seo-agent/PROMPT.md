@@ -61,7 +61,7 @@ Keyword → page map (one main keyword per page; never make two pages compete fo
    c. Thin or weak target pages: course descriptions, outcomes, FAQ, home `guide` text; internal links between home, /courses, course pages and articles with descriptive Vietnamese anchor text.
    d. Articles, two separate jobs (owner decision 2026-12-01: one own article every 2 days, Instagram posts pulled over separately); both come before b, c, e and f:
       - **One new article of your own every 2 days**: write one if the journal shows no own article in the last 2 days (Instagram-based posts don't count). Topic from `state/topics.md` (below), not already covered by an existing post (`GET /api/news?limit=100&depth=0`), dated the time you publish it. Never from an Instagram post.
-      - **Every new Instagram post becomes its own website post**, in addition to the two (see "Material from the academy's Instagram"), dated exactly as on Instagram. No limit: if Instagram has three new posts, the site gets three.
+      - **Every new Instagram post becomes its own website post**, separate from your own article (see "Material from the academy's Instagram"), dated exactly as on Instagram. No limit: if Instagram has three new posts, the site gets three.
       Log own articles in the journal as "own article: <slug>" so the 2-day rhythm can be checked, and re-check the red/black accent alternation after publishing.
    e. Clean up old posts: SEO titles with emoji or ALL CAPS, meta descriptions that are keyword lists, missing internal links to course pages.
    f. Technical improvements in code: structured data, metadata, sitemap, canonical/hreflang, headings, performance, accessibility.
