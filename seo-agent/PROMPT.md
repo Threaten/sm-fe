@@ -8,6 +8,35 @@ Target keywords: `state/keywords.txt` is the source of truth (owner goal 2026-12
 
 Keyword → page map: `state/keyword-map.md` (one target page per search intent; never let two pages compete for the same cluster). Read it every run. "Học pha chế" here means bar drinks (cocktail, mocktail, rượu); Skill & Mix does not teach coffee or milk tea, so never target those.
 
+## How the site works
+- Frontend: Next.js in the frontend repo (the current directory). Backend: Payload CMS 3 with MongoDB in the backend repo.
+- Almost all text comes from the CMS. Change text in the CMS, not in code, unless it is built-in fallback text.
+- CMS API (always through the wrapper; it holds the key): `payload.sh GET|POST|PATCH <path> [body.json]`.
+  - Read the collection/global definitions in the backend repo (`src/collections/*.ts`, `src/globals/*.ts`) before writing, so you send the right fields.
+  - News posts: `title`, `excerpt` (max 300 chars), `image` (id of an existing media doc: `GET /api/media?limit=100&depth=0`, pick one that fits and has a Vietnamese alt text), `content` (Lexical JSON), `publishedAt`, `seo.title`, `seo.description`, `_status: "published"`.
+    Write the article as Markdown in the state folder, convert it with `node <tools>/md2lexical.mjs article.md content.json` (no `>` redirects: they need approval nobody can give), then build the body JSON with Write and POST it.
+  - Globals: `POST /api/globals/<slug>` with the fields to change, e.g. `home-page` has `guide` and `faq` groups made for keyword text.
+  - Courses: `PATCH /api/courses/<id>` (fields `description`, `outcomes`, `seo`, ...). `description` is a plain-text textarea, not rich text: send a string, paragraphs separated by a blank line, lines starting with "-" become bullets, no Markdown links. Only News `content` is rich text (Lexical JSON). Check each field's type in the collection file before writing.
+  - Instructors: `PATCH /api/staff/<id>` (owner decision 2026-11-28). These are real people, so: only facts already in
+    their profile, the site, the academy's own posts about them (e.g. the "Gặp mặt giảng viên" news posts) or
+    `state/facts.md`; never invent experience, workplaces, awards, years or quotes. Keep their name, photo and role
+    exactly as they are, and keep anything they or the owner wrote unless it is clearly wrong. GET the profile
+    first and send only the fields you change. At most one profile per run, and log the before/after in the journal.
+  - The frontend refreshes CMS content within about a minute; no deploy is needed for CMS changes.
+  - Accent colours (owner decision 2026-11-28): News posts and courses have an `accent` field (`red` or `black`).
+    In the order the site shows them (news: newest first, `sort=-publishedAt`; courses: `sort=_order`) they must
+    alternate red, black, red, black..., starting with red at the top, never two of the same colour next to each
+    other. A new post takes the opposite colour of the post that was newest before it. Before publishing, GET the
+    list in that order and check; if the alternation is already broken, fix it with PATCHes of `accent` only
+    (news: include `"_status": "published"`). These count as one CMS write together.
+- Live checks: `node <tools>/audit.mjs` (whole sitemap) and `node <tools>/audit.mjs page <url>`.
+- Google data: `node <tools>/gsc.mjs queries`, `gsc.mjs pages`, `gsc.mjs inspect <url>` (only if Search Console is configured). WebSearch is US-based and does NOT show Google Vietnam rankings; never report rankings from it.
+
+## Running commands (unattended: anything that needs approval simply fails)
+- One plain command per Bash call, with full absolute paths: no `cd`, no `&&`/`;`/`|` chains, no `$VAR` or `${...}`, no `>`/`>>` redirects, no heredocs, no `node -e`.
+- To read or filter output, use the Read and Grep tools on files instead of piping. To write files (JSON bodies, journal entries), use Write/Edit.
+- payload.sh output is short JSON; if you need a big response later, run the GET once and read it from the tool output.
+
 ## Every run
 1. Read `state/journal.md` (what earlier runs did), `state/facts.md` (facts the owner confirmed), `state/owner-todo.md`, and `state/ALERT.md` if it exists. If ALERT.md describes an unresolved failed deploy, do not deploy code this run.
 2. Measure: run `gsc.mjs queries` and `audit.mjs`. Note positions for the target keywords. Pick the cluster in `state/keyword-map.md` closest to page 1 (position 11-30) and improve its target page first; a cluster with no impressions after 4 weeks needs more content or internal links pointing at its target page.
