@@ -114,7 +114,7 @@ try {
   if (!(await context.cookies("https://www.instagram.com")).some((c) => c.name === "sessionid")) {
     throw new Error("Not logged in to Instagram on this Mac: run  node fetch-instagram.mjs --login");
   }
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < Number(process.env.SCROLLS || 8); i++) {
     if ([...posts.keys()].filter((c) => !known.has(c)).length >= MAX_NEW) break; // enough for today; older ones come on later days
     await page.mouse.wheel(0, 3000);
     await wait(2000);
