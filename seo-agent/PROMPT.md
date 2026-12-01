@@ -86,6 +86,11 @@ The owner's Mac fetches new Instagram posts once a day (caption, date, reel vide
   4. A course that has no class video yet can get it in "Class photos & videos" (`classMedia`): GET the
      course first and send the complete list.
   5. `node <tools>/social.mjs mark <code> "<what you did, with URLs and CMS ids>"`.
+- Dates (owner decision 2026-12-01): a news post made from an Instagram post carries the Instagram post's
+  date and time as `publishedAt` (the "posted on Instagram" line of `social.mjs list`), never today's date.
+  An article built from several posts takes the time of the newest post it features. Posts already on the
+  website that came from Instagram were corrected to their Instagram times on 2026-12-01; keep them.
+  After changing dates, re-check the red/black accent alternation (the order follows `publishedAt`).
 - An article is still at most one per night; an Instagram post doesn't change that. Uploads don't count as
   CMS writes, the article and course updates do.
 

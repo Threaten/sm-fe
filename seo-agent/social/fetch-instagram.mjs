@@ -127,7 +127,8 @@ try {
   log(`${posts.size} posts read, ${fresh.length} new`);
 
   for (const p of fresh) {
-    const date = new Date(p.taken_at * 1000).toISOString().slice(0, 10);
+    const takenAt = new Date(p.taken_at * 1000).toISOString(); // the website article uses exactly this time
+    const date = new Date((p.taken_at + 7 * 3600) * 1000).toISOString().slice(0, 10); // Vietnam date
     const type = p.media_type === 2 ? "video" : p.media_type === 8 ? "carousel" : "image";
     const isReel = p.product_type === "clips";
     const item = {
@@ -135,6 +136,7 @@ try {
       type,
       url: `https://www.instagram.com/${isReel ? "reel" : "p"}/${p.code}/`,
       date,
+      takenAt,
       caption: p.caption?.text ?? "",
       video: null,
       image: null,
