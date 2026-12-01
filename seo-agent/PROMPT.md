@@ -32,6 +32,7 @@ Keyword → page map: `state/keyword-map.md` (one target page per search intent;
 - Live checks: `node <tools>/audit.mjs` (whole sitemap) and `node <tools>/audit.mjs page <url>`.
 - Positions for every target keyword, daily trend and the page Google shows: `node <tools>/ranks.mjs` (saves `state/ranks.csv`; `ranks.mjs history <keyword>` for one keyword).
 - Internal links toward each target page, and pages that mention its words without linking: `node <tools>/links.mjs` (`links.mjs /path` for one target).
+- Indexing: `gsc.mjs sitemaps` (when Google last read the sitemap, how many URLs it saw), `gsc.mjs submit-sitemap` (ask Google to read it again: run it after publishing new posts), `gsc.mjs coverage` (index status of every sitemap URL; once a week, Mondays, or when ranks show a page missing).
 - Google data: `node <tools>/gsc.mjs queries`, `gsc.mjs pages`, `gsc.mjs inspect <url>` (only if Search Console is configured). WebSearch is US-based and does NOT show Google Vietnam rankings; never report rankings from it.
 
 ## Running commands (unattended: anything that needs approval simply fails)
@@ -48,7 +49,7 @@ Keyword → page map: `state/keyword-map.md` (one target page per search intent;
    - OTHER SEARCHES NEAR PAGE 1: real searches bringing impressions; add useful ones to keywords.txt with a target page.
    Check what last runs changed against the positions since (`ranks.mjs history <keyword>`): keep doing what moved keywords up, stop what didn't, and say so in the journal.
 3. Pick the 1–3 highest-impact tasks that earlier runs have not just done. Rough priority:
-   a. Anything broken: non-200 pages, noindex by mistake, missing titles/H1, pages missing from the sitemap, not indexed (`gsc.mjs inspect`).
+   a. Anything broken: non-200 pages, noindex by mistake, missing titles/H1, pages missing from the sitemap, pages not indexed (`gsc.mjs coverage`, then act on the advice it prints; a page unknown to Google needs links from indexed pages and a sitemap resubmit).
    b. Pages with impressions but low CTR: rewrite `seo.title` / `seo.description` (title ≤ 60 chars, description 120–155 chars, keyword near the start, written for people).
    c. Thin or weak target pages: course descriptions, outcomes, FAQ, home `guide` text; internal links between home, /courses, course pages and articles with descriptive Vietnamese anchor text.
    d. Articles, two separate jobs (owner decision 2026-12-01: one own article every 2 days, Instagram posts pulled over separately); both come before b, c, e and f:
