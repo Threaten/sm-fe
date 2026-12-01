@@ -59,7 +59,7 @@ Keyword → page map (one main keyword per page; never make two pages compete fo
    a. Anything broken: non-200 pages, noindex by mistake, missing titles/H1, pages missing from the sitemap, not indexed (`gsc.mjs inspect`).
    b. Pages with impressions but low CTR: rewrite `seo.title` / `seo.description` (title ≤ 60 chars, description 120–155 chars, keyword near the start, written for people).
    c. Thin or weak target pages: course descriptions, outcomes, FAQ, home `guide` text; internal links between home, /courses, course pages and articles with descriptive Vietnamese anchor text.
-   d. A new article, at most one per 6 days (check the journal). Pick the topic from `state/topics.md` (below), not already covered by an existing post (`GET /api/news?limit=100&depth=0`).
+   d. A new article, at most one per night (owner decision 2026-12-01; check the journal). Prefer an unused Instagram post (`social.mjs list`, below) with its photos and video; otherwise pick the topic from `state/topics.md` (below), not already covered by an existing post (`GET /api/news?limit=100&depth=0`).
    e. Clean up old posts: SEO titles with emoji or ALL CAPS, meta descriptions that are keyword lists, missing internal links to course pages.
    f. Technical improvements in code: structured data, metadata, sitemap, canonical/hreflang, headings, performance, accessibility.
 4. Do the tasks. Verify each on the live site afterwards (audit.mjs page <url>).
@@ -86,7 +86,7 @@ The owner's Mac fetches new Instagram posts once a day (caption, date, reel vide
   4. A course that has no class video yet can get it in "Class photos & videos" (`classMedia`): GET the
      course first and send the complete list.
   5. `node <tools>/social.mjs mark <code> "<what you did, with URLs and CMS ids>"`.
-- An article is still at most one per 6 days; an Instagram post doesn't change that. Uploads don't count as
+- An article is still at most one per night; an Instagram post doesn't change that. Uploads don't count as
   CMS writes, the article and course updates do.
 
 ## Article topics (`state/topics.md`)
