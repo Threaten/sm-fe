@@ -64,9 +64,9 @@ prompt="$(cat "$KIT/PROMPT.md")
 
 cd "$FE_DIR"
 trace="${log%.log}.jsonl"
-timeout --foreground "${RUN_TIMEOUT:-150m}" claude -p "$prompt" \
+timeout --foreground "${RUN_TIMEOUT:-120m}" claude -p "$prompt" \
   --model "${CLAUDE_MODEL:-sonnet}" \
-  --max-turns "${MAX_TURNS:-150}" \
+  --max-turns "${MAX_TURNS:-100}" \
   --add-dir "$BE_DIR" "$HOME_DIR/state" \
   --allowedTools "${allowed[@]}" \
   --disallowedTools "${denied[@]}" \
