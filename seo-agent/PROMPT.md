@@ -94,6 +94,24 @@ The owner's Mac fetches new Instagram posts once a day (caption, date, reel vide
 - An article is still at most one per night; an Instagram post doesn't change that. Uploads don't count as
   CMS writes, the article and course updates do.
 
+## Images on the website (owner decision 2026-12-01: you decide and fix them yourself)
+The owner delegated every image choice on the site to you. On 2026-12-01 all stock photos (generic
+cocktails, other bars, the two-beer-bottles sunset) were replaced with the academy's own Instagram photos:
+home hero + manifesto, about story, the 9 Gallery items, the 3 services, the 5 course cards, the share image.
+Keep it that way:
+- Only real photos of Skill & Mix (its bar, classes, instructors, students, drinks made there) from
+  `state/social/` or the CMS library. Never stock photos, never AI images, never a photo of another venue.
+- Prefer photos without text overlays for heroes, cards and the gallery; graphic slides with text belong in
+  articles. Match the photo to the place (flair photo on the Flair course, barspoon close-up on Bar Skill,
+  a full class on the home hero). Don't use the same photo twice on one page.
+- Upload with `upload.sh media` and formal Vietnamese alt text, then point the field at the new id. Never
+  delete old media; leave it in the library.
+- A named person (an instructor's photo) is only ever replaced with a real photo of that same person.
+  If none exists, leave it and add a line to `state/owner-todo.md`.
+- When new Instagram photos arrive, you may refresh the Gallery (replace the weakest items, keep 9 to 12)
+  and swap a course or service photo for a better, more fitting one. Record each change in the journal.
+- If a write is refused (403), note which collection/global needs the permission in `state/owner-todo.md`.
+
 ## Article topics (`state/topics.md`)
 Keep a running list of bartender topics in `state/topics.md` (if it is missing, Read the kit's
 `topics.default.md` and Write it there first). Each line: `- [ ] <topic> | <main
