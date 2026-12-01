@@ -1,0 +1,98 @@
+[
+ {
+  "code": "Db221YCDAW8",
+  "md": "aviation.md",
+  "slug": "cocktail-series-aviation",
+  "title": "Cocktail Series: Aviation, ly cocktail mang tên một giấc mơ",
+  "excerpt": "Lịch sử, thành phần, kỹ thuật pha chế Aviation và bài học về làm việc với liqueur có hương vị mạnh.",
+  "seoTitle": "Cocktail Aviation: lịch sử, công thức, cách pha",
+  "seoDescription": "Aviation gồm gin, chanh, maraschino và crème de violette: lịch sử từ đầu thế kỷ 20, cấu trúc, kỹ thuật lắc và lưu ý khi pha.",
+  "image": "6b0e831c2fd3e73580e4a937",
+  "publishedAt": "2026-08-10T11:00:56.000Z",
+  "accent": "red"
+ },
+ {
+  "code": "DbX-k-DgY6L",
+  "md": "daiquiri.md",
+  "slug": "cocktail-series-daiquiri",
+  "title": "Cocktail Series: Daiquiri, đơn giản nhưng không dễ",
+  "excerpt": "Nguồn gốc Cuba, ba thành phần và kỹ thuật pha Daiquiri, ly cocktail mà nhiều bartender xem là bài kiểm tra tay nghề.",
+  "seoTitle": "Cocktail Daiquiri: nguồn gốc và cách pha chuẩn",
+  "seoDescription": "Daiquiri gồm rum, chanh và siro đường: nguồn gốc Cuba, cấu trúc sour, kỹ thuật lắc và vì sao đây là bài kiểm tra tay nghề bartender.",
+  "image": "6b0e831e2fd3e73580e4a964",
+  "publishedAt": "2026-07-29T11:12:35.000Z",
+  "accent": "red"
+ },
+ {
+  "code": "DbNtK1xjGaf",
+  "md": "negroni.md",
+  "slug": "cocktail-series-negroni",
+  "title": "Cocktail Series: Negroni, bài học về cân bằng hương vị",
+  "excerpt": "Nguồn gốc Ý, tỉ lệ 1:1:1, kỹ thuật khuấy và những biến thể của Negroni.",
+  "seoTitle": "Cocktail Negroni: nguồn gốc, tỉ lệ và cách pha",
+  "seoDescription": "Negroni gồm gin, sweet vermouth và Campari theo tỉ lệ 1:1:1: nguồn gốc, kỹ thuật khuấy, vai trò của đá và các biến thể phổ biến.",
+  "image": "6b0e831f2fd3e73580e4a97f",
+  "publishedAt": "2026-07-25T11:27:47.000Z",
+  "accent": "red"
+ },
+ {
+  "code": "Da2akXWkg1S",
+  "md": "cosmopolitan.md",
+  "slug": "cocktail-series-cosmopolitan",
+  "title": "Cocktail Series: Cosmopolitan, biểu tượng của thời hiện đại",
+  "excerpt": "Lịch sử, thành phần và cấu trúc của Cosmopolitan, ví dụ về cách một công thức kinh điển được phát triển thành cocktail hiện đại.",
+  "seoTitle": "Cocktail Cosmopolitan: thành phần và cách pha",
+  "seoDescription": "Cosmopolitan gồm vodka, triple sec, chanh và cranberry: lịch sử, cấu trúc sour, kỹ thuật lắc và cách tư vấn cho khách.",
+  "image": "6b0e83202fd3e73580e4a9a3",
+  "publishedAt": "2026-07-16T10:22:28.000Z",
+  "accent": "red"
+ },
+ {
+  "code": "DauzCuAlUdQ",
+  "md": "chill-shaker.md",
+  "slug": "bar-skill-series-chill-shaker",
+  "title": "Bar Skill Series: Chill shaker, làm lạnh dụng cụ đúng cách",
+  "excerpt": "Vì sao cần làm lạnh shaker và ly trước khi pha, cách thực hiện và những lỗi thường gặp.",
+  "seoTitle": "Chill shaker: làm lạnh dụng cụ khi pha chế",
+  "seoDescription": "Chill shaker và chill glass: vì sao cần làm lạnh dụng cụ trước khi pha cocktail, cách thực hiện nhanh và các lỗi người mới thường gặp.",
+  "image": "6b0e83212fd3e73580e4a9b5",
+  "publishedAt": "2026-07-13T11:23:16.000Z",
+  "accent": "red"
+ },
+ {
+  "code": "DakfrCHDg2w",
+  "md": "pouring.md",
+  "slug": "bar-skill-series-pouring-ky-thuat-rot",
+  "title": "Bar Skill Series: Pouring, kỹ thuật rót nền tảng của bartender",
+  "excerpt": "Cách cầm chai, rót dứt khoát, rót bằng jigger và rót tự do, cùng phương pháp luyện tập độ chính xác.",
+  "seoTitle": "Kỹ thuật rót (pouring) cho bartender",
+  "seoDescription": "Kỹ thuật pouring: cách cầm chai, dùng pourer, rót bằng jigger và free pour, phương pháp luyện tập để rót chính xác và nhanh.",
+  "image": "6b0e83222fd3e73580e4a9d0",
+  "publishedAt": "2026-07-09T11:20:59.000Z",
+  "accent": "red"
+ },
+ {
+  "code": "DaVAtcTiL86",
+  "md": "bar-spoon.md",
+  "slug": "bar-skill-series-bar-spoon-trick",
+  "title": "Bar Skill Series: Bar spoon trick và những công dụng của thìa khuấy",
+  "excerpt": "Cấu tạo, công dụng và kỹ thuật xoay bar spoon, nền tảng của thao tác khuấy mượt mà.",
+  "seoTitle": "Bar spoon: công dụng và kỹ thuật xoay thìa",
+  "seoDescription": "Bar spoon trong pha chế: cấu tạo, sáu công dụng, kỹ thuật xoay thìa (bar spoon trick), cách cầm và lỗi thường gặp khi khuấy.",
+  "image": "6b0e83232fd3e73580e4a9eb",
+  "publishedAt": "2026-07-03T11:01:39.000Z",
+  "accent": "red"
+ },
+ {
+  "code": "DZxEfXoES0x",
+  "md": "bar-skill-edition-01.md",
+  "slug": "bar-skill-series-edition-01-gioi-thieu-khoa-bar-skill",
+  "title": "Bar Skill Series Edition 01: giới thiệu khóa Bar Skill",
+  "excerpt": "Tập đầu tiên của series Bar Skill: nội dung khóa học 5 buổi, đối tượng phù hợp và lộ trình tiếp theo.",
+  "seoTitle": "Khóa Bar Skill tại Skill & Mix: học những gì?",
+  "seoDescription": "Khóa Bar Skill 5 buổi tại Skill & Mix: shaker, jigger, pouring, bar spoon, rolling và chill glass, dành cho ai và học gì tiếp theo.",
+  "image": "6b0e83252fd3e73580e4aa21",
+  "publishedAt": "2026-06-19T12:02:03.000Z",
+  "accent": "red"
+ }
+]
