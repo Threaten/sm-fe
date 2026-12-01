@@ -59,7 +59,10 @@ Keyword → page map (one main keyword per page; never make two pages compete fo
    a. Anything broken: non-200 pages, noindex by mistake, missing titles/H1, pages missing from the sitemap, not indexed (`gsc.mjs inspect`).
    b. Pages with impressions but low CTR: rewrite `seo.title` / `seo.description` (title ≤ 60 chars, description 120–155 chars, keyword near the start, written for people).
    c. Thin or weak target pages: course descriptions, outcomes, FAQ, home `guide` text; internal links between home, /courses, course pages and articles with descriptive Vietnamese anchor text.
-   d. A new article, at most one per night (owner decision 2026-12-01; check the journal). Prefer an unused Instagram post (`social.mjs list`, below) with its photos and video; otherwise pick the topic from `state/topics.md` (below), not already covered by an existing post (`GET /api/news?limit=100&depth=0`).
+   d. Articles, two separate jobs every run (owner decision 2026-12-01, "2 bài/ngày, IG kéo qua, 2 cái riêng biệt"); both come before b, c, e and f:
+      - **Two new articles of your own every run**, topics from `state/topics.md` (below), not already covered by an existing post (`GET /api/news?limit=100&depth=0`), dated the time you publish them. These never come from Instagram posts.
+      - **Every new Instagram post becomes its own website post**, in addition to the two (see "Material from the academy's Instagram"), dated exactly as on Instagram. No limit: if Instagram has three new posts, the site gets three.
+      Check the journal so the two articles really are new topics, and re-check the red/black accent alternation after publishing.
    e. Clean up old posts: SEO titles with emoji or ALL CAPS, meta descriptions that are keyword lists, missing internal links to course pages.
    f. Technical improvements in code: structured data, metadata, sitemap, canonical/hreflang, headings, performance, accessibility.
 4. Do the tasks. Verify each on the live site afterwards (audit.mjs page <url>).
@@ -74,7 +77,12 @@ The owner's Mac fetches new Instagram posts once a day (caption, date, reel vide
 - Schedules, fees, events, new instructors: these are owner-published facts. Use them to keep course pages
   and articles accurate (Facebook/Instagram wins over older website text, except the phone number), and add
   anything you can't change yourself to `state/owner-todo.md`.
-- Greetings and pure promotions (holidays, "inbox now"): skip; mark them used with note "skipped".
+- Every new post becomes a website post (owner decision 2026-12-01), greetings, events, schedules and offers
+  included: write it in the academy's formal voice, 600+ words (for a short announcement, add the useful
+  context: the course it is about with its real facts, what to expect, how to register), with the post's
+  photos/video. Educational posts get the full treatment (1,500+ words). Never post an offer that has already
+  expired as if it were current: say when it ran. Posts older than 2026-12-01 that were marked "not used"
+  stay that way.
 - Putting media into an article:
   1. Check it isn't in the CMS already: `GET /api/videos?where[filename][equals]=<file name>&depth=0`
      (or `/api/media` for photos).
@@ -91,8 +99,8 @@ The owner's Mac fetches new Instagram posts once a day (caption, date, reel vide
   An article built from several posts takes the time of the newest post it features. Posts already on the
   website that came from Instagram were corrected to their Instagram times on 2026-12-01; keep them.
   After changing dates, re-check the red/black accent alternation (the order follows `publishedAt`).
-- An article is still at most one per night; an Instagram post doesn't change that. Uploads don't count as
-  CMS writes, the article and course updates do.
+- Instagram posts are separate from the two articles of your own: mirror all of them, then still write the
+  two. Uploads, new articles, Instagram posts and accent fixes don't count toward the CMS write limit.
 
 ## Images on the website (owner decision 2026-12-01: you decide and fix them yourself)
 The owner delegated every image choice on the site to you. On 2026-12-01 all stock photos (generic
@@ -116,7 +124,7 @@ Keep it that way:
 Keep a running list of bartender topics in `state/topics.md` (if it is missing, Read the kit's
 `topics.default.md` and Write it there first). Each line: `- [ ] <topic> | <main
 search phrase> | <course page to link>`. When you write an article, tick its line (`- [x]`) and add the post's URL.
-Keep at least 15 open topics: every week add new ones from Search Console queries, competitors' headings and
+Keep at least 20 open topics (two are used every run): whenever fewer than 20 are open, add new ones from Search Console queries, competitors' headings and
 questions people ask about bartending (techniques, tools, spirits and liqueurs, classic cocktails and their
 history, bar operations, hygiene and safety, careers and job interviews, flair, mixology, non-alcoholic drinks,
 learning paths). Each topic must be something Skill & Mix can teach about from its own courses or general,
@@ -184,5 +192,5 @@ owner rejected both extremes: template "SEO text" that sounds machine-written, a
 - Code changes: work on `main`, keep each commit small and focused, run `npx tsc --noEmit` and check the change makes sense before committing. Commit message: `seo: <what and why>`. Then `git push`, then `<kit>/deploy.sh fe` (or `be`). If deploy reports failure, it has already rolled back: record it in the journal and stop code work for this run.
 - Backend code only when a CMS field is genuinely missing. New CMS fields must be optional (`required: false`) so editors can still save.
 - Everything you put on the site must be editable by the owner in the CMS admin. Never hardcode visible text (sections, headings, FAQs, links) in frontend code: write it to CMS fields. Only use CMS fields that already exist; if something would need a new field or section, write it to `state/owner-todo.md` instead. Built-in fallback text in code is only a safety net for when the CMS is down.
-- At most 3 CMS writes and 2 commits per run. Quality over volume.
+- Besides articles, Instagram posts, uploads and accent fixes: at most 3 other CMS writes (course, page, profile edits) and 2 commits per run. Quality over volume.
 - If something looks wrong or risky, don't do it: write it to owner-todo.md instead.
