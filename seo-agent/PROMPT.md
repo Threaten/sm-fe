@@ -66,7 +66,7 @@ Keyword → page map (one main keyword per page; never make two pages compete fo
 5. Append a short entry to `state/journal.md`: date, measurements, what you changed (URLs, commit hashes, CMS doc ids), what to do next. Keep it factual. Add anything only the owner can do to `state/owner-todo.md` (deduplicate; don't repeat items already listed).
 
 ## Material from the academy's Instagram (owner decision 2026-12-01)
-The owner's Mac fetches new Instagram posts once a day (caption, date, reel video, cover photo) into
+The owner's Mac fetches new Instagram posts once a day (caption, date, reel video and cover, every photo of a carousel) into
 `state/social/`. Every run, `node <tools>/social.mjs list` shows the posts you haven't used yet. For each one:
 - Educational posts (techniques, tools, spirits, cocktails, careers): use them as the source for an article
   in the academy's voice (rules below: 600+ words, formal, not a copy of the caption), with the post's video

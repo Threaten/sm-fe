@@ -2,7 +2,7 @@
 // Daily Instagram fetch for the Skill & Mix SEO agent. Runs on the owner's Mac, not the server:
 // it uses a browser profile the owner logged into once, so the login never leaves the Mac.
 // No AI is involved: it opens the profile, finds posts it hasn't fetched yet, saves each post's
-// caption, date, video (reels) and cover image, then copies everything to the server, where the
+// caption, date, photos (every slide of a carousel), video (reels) and cover image, then copies everything to the server, where the
 // agent turns them into articles.
 //
 //   node fetch-instagram.mjs --login    first time: log in to Instagram in the window, then close it
@@ -76,77 +76,96 @@ if (args.has("--login")) {
   process.exit(0);
 }
 
-const unescape = (s) => {
-  try {
-    return JSON.parse(`"${s}"`);
-  } catch {
-    return s;
-  }
-};
-const nearest = (html, re, at) => {
-  let best = null;
-  let dist = Infinity;
-  for (const m of html.matchAll(re)) {
-    const d = Math.abs(m.index - at);
-    if (d < dist) [best, dist] = [m[1], d];
-  }
-  return best;
-};
 async function save(url, file) {
   const res = await fetch(url, { headers: { "user-agent": UA } });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  fs.writeFileSync(path.join(OUT, file), Buffer.from(await res.arrayBuffer()));
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length < 5000) throw new Error(`file too small (${buf.length} bytes)`);
+  fs.writeFileSync(path.join(OUT, file), buf);
   return file;
 }
+const bestImage = (m) => m?.image_versions2?.candidates?.[0]?.url;
+const bestVideo = (m) => m?.video_versions?.[0]?.url;
+
+// The profile page loads its posts as JSON (media_type 1 photo, 2 video/reel, 8 carousel, with the
+// caption, date and file links). Read those responses instead of the page's HTML, and keep only the
+// academy's own posts: the same responses also carry suggested posts and ads from other accounts.
+const posts = new Map();
+const collect = (o) => {
+  if (!o || typeof o !== "object") return;
+  if (Array.isArray(o)) return o.forEach(collect);
+  if (typeof o.code === "string" && "media_type" in o && o.taken_at) {
+    const owner = o.user?.username ?? o.owner?.username;
+    if (owner === USER && o.product_type !== "ad" && !posts.has(o.code)) posts.set(o.code, o);
+    return;
+  }
+  for (const k in o) collect(o[k]);
+};
+page.on("response", async (r) => {
+  if (!/\/graphql|\/api\/v1\//.test(r.url())) return;
+  try {
+    collect(JSON.parse(await r.text()));
+  } catch {}
+});
 
 try {
   await page.goto(`https://www.instagram.com/${USER}/`, { waitUntil: "domcontentloaded" });
-  await wait(3000);
+  await wait(4000);
   if (!(await context.cookies("https://www.instagram.com")).some((c) => c.name === "sessionid")) {
     throw new Error("Not logged in to Instagram on this Mac: run  node fetch-instagram.mjs --login");
   }
-
-  // Posts and reels on the profile grid, newest first
-  const found = new Map();
-  for (let i = 0; i < 6; i++) {
-    for (const href of await page.$$eval('a[href*="/p/"], a[href*="/reel/"]', (as) => as.map((a) => a.getAttribute("href")))) {
-      const m = href?.match(/\/(p|reel)\/([A-Za-z0-9_-]+)/);
-      if (m && !found.has(m[2])) found.set(m[2], m[1] === "reel" ? "reel" : "post");
-    }
-    if ([...found.keys()].filter((c) => known.has(c)).length >= 6) break; // reached posts fetched before
+  for (let i = 0; i < 8; i++) {
+    if ([...posts.keys()].filter((c) => !known.has(c)).length >= MAX_NEW) break; // enough for today; older ones come on later days
     await page.mouse.wheel(0, 3000);
-    await wait(1800);
+    await wait(2000);
   }
-  const fresh = [...found].filter(([code]) => !known.has(code)).slice(0, MAX_NEW);
-  log(`${found.size} posts on the profile, ${fresh.length} new`);
+  if (!posts.size) throw new Error("Instagram showed no posts (layout or login changed?)");
+  const fresh = [...posts.values()]
+    .filter((p) => !known.has(p.code))
+    .sort((a, b) => b.taken_at - a.taken_at)
+    .slice(0, MAX_NEW);
+  log(`${posts.size} posts read, ${fresh.length} new`);
 
-  for (const [code, kind] of fresh) {
-    const url = `https://www.instagram.com/${kind === "reel" ? "reel" : "p"}/${code}/`;
-    await page.goto(url, { waitUntil: "domcontentloaded" });
-    await wait(2500);
-    const html = await page.content();
-    const vi = html.indexOf('"video_versions"');
-    const anchor = vi > 0 ? vi : Math.max(0, html.indexOf(`"code":"${code}"`));
-    const videoUrl = vi > 0 ? unescape((html.slice(vi, vi + 3000).match(/"url":"([^"]+)"/) || [])[1] || "") : "";
-    const cover = await page.$eval('meta[property="og:image"]', (m) => m.content).catch(() => "");
-    const taken = nearest(html, /"taken_at":(\d+)/g, anchor);
-    const date = taken ? new Date(Number(taken) * 1000).toISOString().slice(0, 10) : today;
-    const jsonCaption = nearest(html, /"caption":\{[^{}]*?"text":"((?:\\.|[^"\\])*)"/g, anchor);
-    const ogTitle = await page.$eval('meta[property="og:title"]', (m) => m.content).catch(() => "");
-    const ogCaption = ogTitle.replace(/^.*?on Instagram: "?/, "").replace(/"$/, "");
-    const caption = jsonCaption && unescape(jsonCaption).length >= ogCaption.length ? unescape(jsonCaption) : ogCaption;
-
-    const item = { code, type: videoUrl ? "video" : "image", url, date, caption, video: null, image: null, fetchedAt: today };
+  for (const p of fresh) {
+    const date = new Date(p.taken_at * 1000).toISOString().slice(0, 10);
+    const type = p.media_type === 2 ? "video" : p.media_type === 8 ? "carousel" : "image";
+    const isReel = p.product_type === "clips";
+    const item = {
+      code: p.code,
+      type,
+      url: `https://www.instagram.com/${isReel ? "reel" : "p"}/${p.code}/`,
+      date,
+      caption: p.caption?.text ?? "",
+      video: null,
+      image: null,
+      images: [],
+      videos: [],
+      fetchedAt: today,
+    };
+    const base = `${date}-${p.code}`;
     try {
-      if (videoUrl) item.video = await save(videoUrl, `${date}-${code}.mp4`);
-      if (cover) item.image = await save(cover, `${date}-${code}-cover.jpg`);
+      if (type === "video") {
+        item.video = await save(bestVideo(p), `${base}.mp4`);
+        item.image = await save(bestImage(p), `${base}-cover.jpg`);
+      } else if (type === "image") {
+        item.image = await save(bestImage(p), `${base}.jpg`);
+        item.images.push(item.image);
+      } else {
+        const slides = p.carousel_media ?? [];
+        for (const [n, m] of slides.entries()) {
+          if (m.media_type === 2 && bestVideo(m)) item.videos.push(await save(bestVideo(m), `${base}-${n + 1}.mp4`));
+          else if (bestImage(m)) item.images.push(await save(bestImage(m), `${base}-${n + 1}.jpg`));
+        }
+        item.image = item.images[0] ?? null;
+        item.video = item.videos[0] ?? null;
+      }
       manifest.items.push(item);
-      known.add(code);
-      log(`saved ${code} (${item.type}, ${date})`);
+      known.add(p.code);
+      log(`saved ${p.code} (${type}, ${date}, ${item.images.length + item.videos.length + (type === "video" ? 1 : 0)} file(s))`);
     } catch (e) {
-      log(`could not save ${code}: ${e.message}`);
+      log(`could not save ${p.code}: ${e.message}`);
     }
-    await wait(3000 + Math.random() * 3000);
+    await wait(1500 + Math.random() * 2000);
   }
 
   manifest.items.sort((a, b) => (a.date < b.date ? 1 : -1));
