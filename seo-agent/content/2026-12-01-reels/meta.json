@@ -1,10 +1,173 @@
 [
- {"code":"Db221YCDAW8","md":"aviation.md","slug":"cocktail-series-aviation","title":"Cocktail Series: Aviation, ly cocktail mang tên một giấc mơ","excerpt":"Lịch sử, thành phần, kỹ thuật pha chế Aviation và bài học về làm việc với liqueur có hương vị mạnh.","seoTitle":"Cocktail Aviation: lịch sử, công thức, cách pha","seoDescription":"Aviation gồm gin, chanh, maraschino và crème de violette: lịch sử từ đầu thế kỷ 20, cấu trúc, kỹ thuật lắc và lưu ý khi pha."},
- {"code":"DbX-k-DgY6L","md":"daiquiri.md","slug":"cocktail-series-daiquiri","title":"Cocktail Series: Daiquiri, đơn giản nhưng không dễ","excerpt":"Nguồn gốc Cuba, ba thành phần và kỹ thuật pha Daiquiri, ly cocktail mà nhiều bartender xem là bài kiểm tra tay nghề.","seoTitle":"Cocktail Daiquiri: nguồn gốc và cách pha chuẩn","seoDescription":"Daiquiri gồm rum, chanh và siro đường: nguồn gốc Cuba, cấu trúc sour, kỹ thuật lắc và vì sao đây là bài kiểm tra tay nghề bartender."},
- {"code":"DbNtK1xjGaf","md":"negroni.md","slug":"cocktail-series-negroni","title":"Cocktail Series: Negroni, bài học về cân bằng hương vị","excerpt":"Nguồn gốc Ý, tỉ lệ 1:1:1, kỹ thuật khuấy và những biến thể của Negroni.","seoTitle":"Cocktail Negroni: nguồn gốc, tỉ lệ và cách pha","seoDescription":"Negroni gồm gin, sweet vermouth và Campari theo tỉ lệ 1:1:1: nguồn gốc, kỹ thuật khuấy, vai trò của đá và các biến thể phổ biến."},
- {"code":"Da2akXWkg1S","md":"cosmopolitan.md","slug":"cocktail-series-cosmopolitan","title":"Cocktail Series: Cosmopolitan, biểu tượng của thời hiện đại","excerpt":"Lịch sử, thành phần và cấu trúc của Cosmopolitan, ví dụ về cách một công thức kinh điển được phát triển thành cocktail hiện đại.","seoTitle":"Cocktail Cosmopolitan: thành phần và cách pha","seoDescription":"Cosmopolitan gồm vodka, triple sec, chanh và cranberry: lịch sử, cấu trúc sour, kỹ thuật lắc và cách tư vấn cho khách."},
- {"code":"DauzCuAlUdQ","md":"chill-shaker.md","slug":"bar-skill-series-chill-shaker","title":"Bar Skill Series: Chill shaker, làm lạnh dụng cụ đúng cách","excerpt":"Vì sao cần làm lạnh shaker và ly trước khi pha, cách thực hiện và những lỗi thường gặp.","seoTitle":"Chill shaker: làm lạnh dụng cụ khi pha chế","seoDescription":"Chill shaker và chill glass: vì sao cần làm lạnh dụng cụ trước khi pha cocktail, cách thực hiện nhanh và các lỗi người mới thường gặp."},
- {"code":"DakfrCHDg2w","md":"pouring.md","slug":"bar-skill-series-pouring-ky-thuat-rot","title":"Bar Skill Series: Pouring, kỹ thuật rót nền tảng của bartender","excerpt":"Cách cầm chai, rót dứt khoát, rót bằng jigger và rót tự do, cùng phương pháp luyện tập độ chính xác.","seoTitle":"Kỹ thuật rót (pouring) cho bartender","seoDescription":"Kỹ thuật pouring: cách cầm chai, dùng pourer, rót bằng jigger và free pour, phương pháp luyện tập để rót chính xác và nhanh."},
- {"code":"DaVAtcTiL86","md":"bar-spoon.md","slug":"bar-skill-series-bar-spoon-trick","title":"Bar Skill Series: Bar spoon trick và những công dụng của thìa khuấy","excerpt":"Cấu tạo, công dụng và kỹ thuật xoay bar spoon, nền tảng của thao tác khuấy mượt mà.","seoTitle":"Bar spoon: công dụng và kỹ thuật xoay thìa","seoDescription":"Bar spoon trong pha chế: cấu tạo, sáu công dụng, kỹ thuật xoay thìa (bar spoon trick), cách cầm và lỗi thường gặp khi khuấy."},
- {"code":"DZxEfXoES0x","md":"bar-skill-edition-01.md","slug":"bar-skill-series-edition-01-gioi-thieu-khoa-bar-skill","title":"Bar Skill Series Edition 01: giới thiệu khóa Bar Skill","excerpt":"Tập đầu tiên của series Bar Skill: nội dung khóa học 5 buổi, đối tượng phù hợp và lộ trình tiếp theo.","seoTitle":"Khóa Bar Skill tại Skill & Mix: học những gì?","seoDescription":"Khóa Bar Skill 5 buổi tại Skill & Mix: shaker, jigger, pouring, bar spoon, rolling và chill glass, dành cho ai và học gì tiếp theo."}
+ {
+  "code": "Db221YCDAW8",
+  "md": "aviation.md",
+  "slug": "cocktail-series-aviation",
+  "title": "Cocktail Series: Aviation, ly cocktail mang tên một giấc mơ",
+  "excerpt": "Lịch sử, thành phần, kỹ thuật pha chế Aviation và bài học về làm việc với liqueur có hương vị mạnh.",
+  "seoTitle": "Cocktail Aviation: lịch sử, công thức, cách pha",
+  "seoDescription": "Aviation gồm gin, chanh, maraschino và crème de violette: lịch sử từ đầu thế kỷ 20, cấu trúc, kỹ thuật lắc và lưu ý khi pha."
+ },
+ {
+  "code": "DbX-k-DgY6L",
+  "md": "daiquiri.md",
+  "slug": "cocktail-series-daiquiri",
+  "title": "Cocktail Series: Daiquiri, đơn giản nhưng không dễ",
+  "excerpt": "Nguồn gốc Cuba, ba thành phần và kỹ thuật pha Daiquiri, ly cocktail mà nhiều bartender xem là bài kiểm tra tay nghề.",
+  "seoTitle": "Cocktail Daiquiri: nguồn gốc và cách pha chuẩn",
+  "seoDescription": "Daiquiri gồm rum, chanh và siro đường: nguồn gốc Cuba, cấu trúc sour, kỹ thuật lắc và vì sao đây là bài kiểm tra tay nghề bartender."
+ },
+ {
+  "code": "DbNtK1xjGaf",
+  "md": "negroni.md",
+  "slug": "cocktail-series-negroni",
+  "title": "Cocktail Series: Negroni, bài học về cân bằng hương vị",
+  "excerpt": "Nguồn gốc Ý, tỉ lệ 1:1:1, kỹ thuật khuấy và những biến thể của Negroni.",
+  "seoTitle": "Cocktail Negroni: nguồn gốc, tỉ lệ và cách pha",
+  "seoDescription": "Negroni gồm gin, sweet vermouth và Campari theo tỉ lệ 1:1:1: nguồn gốc, kỹ thuật khuấy, vai trò của đá và các biến thể phổ biến."
+ },
+ {
+  "code": "Da2akXWkg1S",
+  "md": "cosmopolitan.md",
+  "slug": "cocktail-series-cosmopolitan",
+  "title": "Cocktail Series: Cosmopolitan, biểu tượng của thời hiện đại",
+  "excerpt": "Lịch sử, thành phần và cấu trúc của Cosmopolitan, ví dụ về cách một công thức kinh điển được phát triển thành cocktail hiện đại.",
+  "seoTitle": "Cocktail Cosmopolitan: thành phần và cách pha",
+  "seoDescription": "Cosmopolitan gồm vodka, triple sec, chanh và cranberry: lịch sử, cấu trúc sour, kỹ thuật lắc và cách tư vấn cho khách."
+ },
+ {
+  "code": "DauzCuAlUdQ",
+  "md": "chill-shaker.md",
+  "slug": "bar-skill-series-chill-shaker",
+  "title": "Bar Skill Series: Chill shaker, làm lạnh dụng cụ đúng cách",
+  "excerpt": "Vì sao cần làm lạnh shaker và ly trước khi pha, cách thực hiện và những lỗi thường gặp.",
+  "seoTitle": "Chill shaker: làm lạnh dụng cụ khi pha chế",
+  "seoDescription": "Chill shaker và chill glass: vì sao cần làm lạnh dụng cụ trước khi pha cocktail, cách thực hiện nhanh và các lỗi người mới thường gặp."
+ },
+ {
+  "code": "DakfrCHDg2w",
+  "md": "pouring.md",
+  "slug": "bar-skill-series-pouring-ky-thuat-rot",
+  "title": "Bar Skill Series: Pouring, kỹ thuật rót nền tảng của bartender",
+  "excerpt": "Cách cầm chai, rót dứt khoát, rót bằng jigger và rót tự do, cùng phương pháp luyện tập độ chính xác.",
+  "seoTitle": "Kỹ thuật rót (pouring) cho bartender",
+  "seoDescription": "Kỹ thuật pouring: cách cầm chai, dùng pourer, rót bằng jigger và free pour, phương pháp luyện tập để rót chính xác và nhanh."
+ },
+ {
+  "code": "DaVAtcTiL86",
+  "md": "bar-spoon.md",
+  "slug": "bar-skill-series-bar-spoon-trick",
+  "title": "Bar Skill Series: Bar spoon trick và những công dụng của thìa khuấy",
+  "excerpt": "Cấu tạo, công dụng và kỹ thuật xoay bar spoon, nền tảng của thao tác khuấy mượt mà.",
+  "seoTitle": "Bar spoon: công dụng và kỹ thuật xoay thìa",
+  "seoDescription": "Bar spoon trong pha chế: cấu tạo, sáu công dụng, kỹ thuật xoay thìa (bar spoon trick), cách cầm và lỗi thường gặp khi khuấy."
+ },
+ {
+  "code": "DZxEfXoES0x",
+  "md": "bar-skill-edition-01.md",
+  "slug": "bar-skill-series-edition-01-gioi-thieu-khoa-bar-skill",
+  "title": "Bar Skill Series Edition 01: giới thiệu khóa Bar Skill",
+  "excerpt": "Tập đầu tiên của series Bar Skill: nội dung khóa học 5 buổi, đối tượng phù hợp và lộ trình tiếp theo.",
+  "seoTitle": "Khóa Bar Skill tại Skill & Mix: học những gì?",
+  "seoDescription": "Khóa Bar Skill 5 buổi tại Skill & Mix: shaker, jigger, pouring, bar spoon, rolling và chill glass, dành cho ai và học gì tiếp theo."
+ },
+ {
+  "code": "Df7LTzkl7BJ",
+  "md": "basic-skills-tri-duong.md",
+  "slug": "ky-nang-bartender-co-ban-cung-giang-vien-tri-duong",
+  "title": "Kỹ năng bartender cơ bản: 5 thao tác đầu tiên sau quầy bar",
+  "excerpt": "Giảng viên Trí Dương giới thiệu năm thao tác nền tảng: đong bằng jigger, lắc, khuấy, rót và lọc, hoàn thiện ly đồ uống.",
+  "seoTitle": "Kỹ năng bartender cơ bản cho người mới",
+  "seoDescription": "Năm thao tác bartender cơ bản cùng giảng viên Trí Dương: jigger, shaker, bar spoon, strainer và trình bày, nền tảng của mọi ly cocktail."
+ },
+ {
+  "code": "DcTHffSjaqn",
+  "md": "tu-con-so-0.md",
+  "slug": "chua-tung-pha-che-co-hoc-bartender-duoc-khong",
+  "title": "Chưa từng pha chế có học bartender được không? Hành trình từ con số 0",
+  "excerpt": "Hành trình của một người chưa từng pha chế qua từng giai đoạn của khóa Bartender Cơ Bản, và điều gì giúp người mới tiến bộ.",
+  "seoTitle": "Chưa từng pha chế có học bartender được không?",
+  "seoDescription": "Người chưa từng pha chế vẫn học bartender được. Hành trình qua từng tuần của khóa cơ bản 15 buổi và cách để người mới tiến bộ nhanh."
+ },
+ {
+  "code": "Db5bOL1FBm0",
+  "md": "khong-chi-quan-bar.md",
+  "slug": "bartender-khong-chi-lam-viec-trong-quan-bar",
+  "title": "Bartender không chỉ làm việc trong quán bar: 7 môi trường làm việc",
+  "excerpt": "Lounge, nhà hàng, khách sạn, sự kiện, quán cà phê, du thuyền và thương hiệu đồ uống: đặc điểm và yêu cầu của từng môi trường.",
+  "seoTitle": "Bartender làm việc ở đâu? 7 môi trường làm việc",
+  "seoDescription": "Bartender có thể làm việc ở lounge, nhà hàng, khách sạn, sự kiện, du thuyền, thương hiệu đồ uống. Yêu cầu của từng môi trường làm việc."
+ },
+ {
+  "code": "DbxuTkrgMaX",
+  "md": "di-lam-nhanh.md",
+  "slug": "hoc-nghe-bartender-de-di-lam-nhanh",
+  "title": "Học nghề bartender để đi làm nhanh: từ lớp học đến công việc đầu tiên",
+  "excerpt": "Lộ trình khoảng 2 tháng từ khóa cơ bản đến công việc đầu tiên: chuẩn bị hồ sơ, phỏng vấn và phát triển sau khi đi làm.",
+  "seoTitle": "Học bartender để đi làm nhanh: lộ trình 2 tháng",
+  "seoDescription": "Học bartender khoảng 2 tháng để đi làm: nội dung khóa cơ bản, cách chuẩn bị hồ sơ, lưu ý khi phỏng vấn và lộ trình phát triển."
+ },
+ {
+  "code": "DbngRTsEaqC",
+  "md": "co-hop-khong.md",
+  "slug": "hoc-bartender-co-hop-voi-minh-khong",
+  "title": "Học bartender có hợp với mình không? Dấu hiệu và cách tự đánh giá",
+  "excerpt": "Những dấu hiệu cho thấy bạn phù hợp với nghề bartender, những điều nên cân nhắc và vì sao nên học thử trước khi đăng ký.",
+  "seoTitle": "Học bartender có hợp với mình không?",
+  "seoDescription": "Dấu hiệu cho thấy bạn hợp với nghề bartender, những đặc thù cần cân nhắc và lớp học thử miễn phí để trải nghiệm trước khi đăng ký."
+ },
+ {
+  "code": "DbVdAgUjxhc",
+  "md": "tieng-anh.md",
+  "slug": "chua-biet-tieng-anh-co-hoc-bartender-duoc-khong",
+  "title": "Chưa biết tiếng Anh có học bartender được không?",
+  "excerpt": "Bartender cần tiếng Anh ở đâu, những nhóm từ vựng nên học trước và cách bồi dưỡng song song khi học nghề.",
+  "seoTitle": "Chưa biết tiếng Anh có học bartender được không?",
+  "seoDescription": "Không giỏi tiếng Anh vẫn học bartender được. Bartender cần tiếng Anh khi nào, từ vựng nên học trước và lợi thế nghề nghiệp của tiếng Anh."
+ },
+ {
+  "code": "DbQPMv9gD_b",
+  "md": "noi-bat-dau.md",
+  "slug": "skill-mix-chon-khoa-hoc-bartender-theo-muc-tieu",
+  "title": "Skill & Mix, nơi bắt đầu: chọn khóa học bartender theo mục tiêu",
+  "excerpt": "Ba yếu tố làm nên chương trình đào tạo và cách chọn khóa học phù hợp: từ con số 0, Bar Skill, Flair, Nâng Cao đến học 1 kèm 1.",
+  "seoTitle": "Chọn khóa học bartender theo mục tiêu",
+  "seoDescription": "Chọn khóa học bartender tại Skill & Mix theo mục tiêu: bắt đầu từ con số 0, tăng tốc độ, biểu diễn flair, quản lý quầy bar hay học riêng."
+ },
+ {
+  "code": "DbA3_5MlbVo",
+  "md": "dung-cu.md",
+  "slug": "chua-co-dung-cu-co-hoc-bartender-duoc-khong",
+  "title": "Chưa có dụng cụ có học bartender được không? Bộ dụng cụ của bartender",
+  "excerpt": "Skill & Mix chuẩn bị đầy đủ dụng cụ và nguyên liệu cho học viên. Bộ dụng cụ cơ bản của bartender và gợi ý luyện tập tại nhà.",
+  "seoTitle": "Dụng cụ bartender cơ bản: cần những gì?",
+  "seoDescription": "Bộ dụng cụ bartender cơ bản: shaker, jigger, bar spoon, mixing glass, strainer, muddler, pourer, và ba món nên mua trước để luyện tập tại nhà."
+ },
+ {
+  "code": "Da7oyFUFBQh",
+  "md": "thoi-quen-nguoi-moi.md",
+  "slug": "5-thoi-quen-giup-nguoi-moi-hoc-bartender-tien-bo-nhanh",
+  "title": "5 thói quen giúp người mới học bartender tiến bộ nhanh",
+  "excerpt": "Ghi chép, luyện tập giữa các buổi, nếm có chủ đích, hỏi vì sao và giữ quầy gọn gàng: năm thói quen của người học tiến bộ nhanh.",
+  "seoTitle": "5 thói quen giúp học bartender tiến bộ nhanh",
+  "seoDescription": "Năm thói quen giúp người mới học bartender tiến bộ nhanh: ghi chép, luyện tập tại nhà, nếm có chủ đích, hiểu nguyên lý, giữ quầy gọn."
+ },
+ {
+  "code": "DaZ8csYD7Ot",
+  "md": "bat-dau-tu-dau.md",
+  "slug": "muon-tro-thanh-bartender-bat-dau-tu-dau",
+  "title": "Muốn trở thành bartender, bắt đầu từ đâu? 5 bước chuẩn bị",
+  "excerpt": "Năm bước giúp bạn bắt đầu đúng hướng: xác định mục tiêu, tìm hiểu nghề, học thử, chọn nơi học và chọn khóa học theo lộ trình.",
+  "seoTitle": "Muốn làm bartender bắt đầu từ đâu?",
+  "seoDescription": "Muốn trở thành bartender nên bắt đầu từ đâu? Năm bước chuẩn bị: xác định mục tiêu, tìm hiểu nghề, học thử, chọn nơi học và khóa học."
+ },
+ {
+  "code": "DZrz8_IjELo",
+  "md": "quy-trinh-quay-bar.md",
+  "slug": "quy-trinh-mot-ca-lam-viec-cua-bartender",
+  "title": "Quy trình một ca làm việc của bartender: mở quầy, phục vụ, đóng quầy",
+  "excerpt": "Quy trình làm việc phía sau quầy bar từ khi mở quầy đến khi đóng quầy, như cách học viên lớp Basic Bartender được hướng dẫn.",
+  "seoTitle": "Quy trình ca làm việc của bartender",
+  "seoDescription": "Quy trình một ca làm việc của bartender: chuẩn bị và mở quầy, thứ tự pha chế khi đông khách, vệ sinh, kiểm kê và đóng quầy."
+ }
 ]
