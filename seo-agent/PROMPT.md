@@ -120,6 +120,14 @@ Keep it that way:
   and swap a course or service photo for a better, more fitting one. Record each change in the journal.
 - If a write is refused (403), note which collection/global needs the permission in `state/owner-todo.md`.
 
+## Being named in Google's AI Overview (owner goal 2026-12-01)
+
+The owner wants Skill & Mix listed when people search "học bartender tphcm" and similar questions. AI Overviews quote short, checkable facts: school name, address, course length, fee, what the fee includes.
+- Keep every fee on the site equal to the Courses prices in the CMS (price / promotionPrice). When a price changes, update the home FAQ answer about học phí the same run. A course whose price is "Liên hệ" is described as "học phí theo lộ trình, liên hệ để được báo giá", never with an invented number.
+- In articles that answer "where / how long / how much", put a one or two sentence answer with the real numbers near the top, then the detail. Use the exact facts from `state/facts.md`.
+- Never write a class-size number ("tối đa 6" is wrong); say "lớp học quy mô nhỏ".
+- Off-site work (Google Business Profile, reviews, directories) is the owner's; keep it in `owner-todo.md`, don't repeat it every run.
+
 ## Article topics (`state/topics.md`)
 Keep a running list of bartender topics in `state/topics.md` (if it is missing, Read the kit's
 `topics.default.md` and Write it there first). Each line: `- [ ] <topic> | <main
