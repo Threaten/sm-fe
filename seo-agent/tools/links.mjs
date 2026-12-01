@@ -40,6 +40,8 @@ for (let i = 0; i < urls.length; i += 6) {
   );
 }
 const ok = pages.filter(Boolean);
+// Listing pages are generated from the CMS (cards of posts, staff, photos): not places to add a link by hand.
+const LISTINGS = new Set(["/news", "/staffs", "/gallery"]);
 
 // target → its keywords' cores (place names removed: a page about "học pha chế" helps "học pha chế tphcm")
 const targets = new Map();
@@ -58,7 +60,7 @@ for (const [target, cores] of targets) {
   if (only && target !== only) continue;
   const phrases = [...cores].filter((c) => c.split(" ").length >= 2).sort((a, b) => b.length - a.length);
   const missing = ok
-    .filter((p) => p.path !== target && !p.links.has(target))
+    .filter((p) => p.path !== target && !LISTINGS.has(p.path) && !p.links.has(target))
     .map((p) => ({ p, hits: phrases.filter((c) => p.body.includes(c)) }))
     .filter((x) => x.hits.length)
     .sort((a, b) => b.hits.length - a.hits.length);

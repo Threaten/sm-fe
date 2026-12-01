@@ -30,6 +30,8 @@ Keyword → page map: `state/keyword-map.md` (one target page per search intent;
     list in that order and check; if the alternation is already broken, fix it with PATCHes of `accent` only
     (news: include `"_status": "published"`). These count as one CMS write together.
 - Live checks: `node <tools>/audit.mjs` (whole sitemap) and `node <tools>/audit.mjs page <url>`.
+- Positions for every target keyword, daily trend and the page Google shows: `node <tools>/ranks.mjs` (saves `state/ranks.csv`; `ranks.mjs history <keyword>` for one keyword).
+- Internal links toward each target page, and pages that mention its words without linking: `node <tools>/links.mjs` (`links.mjs /path` for one target).
 - Google data: `node <tools>/gsc.mjs queries`, `gsc.mjs pages`, `gsc.mjs inspect <url>` (only if Search Console is configured). WebSearch is US-based and does NOT show Google Vietnam rankings; never report rankings from it.
 
 ## Running commands (unattended: anything that needs approval simply fails)
@@ -39,7 +41,12 @@ Keyword → page map: `state/keyword-map.md` (one target page per search intent;
 
 ## Every run
 1. Read `state/journal.md` (what earlier runs did), `state/facts.md` (facts the owner confirmed), `state/owner-todo.md`, and `state/ALERT.md` if it exists. If ALERT.md describes an unresolved failed deploy, do not deploy code this run.
-2. Measure: run `gsc.mjs queries` and `audit.mjs`. Note positions for the target keywords. Pick the cluster in `state/keyword-map.md` closest to page 1 (position 11-30) and improve its target page first; a cluster with no impressions after 4 weeks needs more content or internal links pointing at its target page.
+2. Measure: run `ranks.mjs` (every run: it keeps the daily history), `links.mjs` and `audit.mjs`. From the ranks report, in this order:
+   - WRONG PAGE: Google ranks a different page than the target in `state/keywords.txt`. Make the target clearly the best match (its title/H1/text carry the words) and link to it from the page Google picked, with the keyword as anchor text. Change the target in keywords.txt only if Google's choice is clearly the better page; note why in the journal.
+   - CLOSE (positions 11-30): improve that target page first (title and description for clicks, a section that answers the search, FAQ, internal links). These move fastest.
+   - NO IMPRESSIONS: the target page lacks the words or the links. Add the words where they read naturally, and links from related pages.
+   - OTHER SEARCHES NEAR PAGE 1: real searches bringing impressions; add useful ones to keywords.txt with a target page.
+   Check what last runs changed against the positions since (`ranks.mjs history <keyword>`): keep doing what moved keywords up, stop what didn't, and say so in the journal.
 3. Pick the 1–3 highest-impact tasks that earlier runs have not just done. Rough priority:
    a. Anything broken: non-200 pages, noindex by mistake, missing titles/H1, pages missing from the sitemap, not indexed (`gsc.mjs inspect`).
    b. Pages with impressions but low CTR: rewrite `seo.title` / `seo.description` (title ≤ 60 chars, description 120–155 chars, keyword near the start, written for people).
@@ -185,5 +192,5 @@ owner rejected both extremes: template "SEO text" that sounds machine-written, a
 - Code changes: work on `main`, keep each commit small and focused, run `npx tsc --noEmit` and check the change makes sense before committing. Commit message: `seo: <what and why>`. Then `git push`, then `<kit>/deploy.sh fe` (or `be`). If deploy reports failure, it has already rolled back: record it in the journal and stop code work for this run.
 - Backend code only when a CMS field is genuinely missing. New CMS fields must be optional (`required: false`) so editors can still save.
 - Everything you put on the site must be editable by the owner in the CMS admin. Never hardcode visible text (sections, headings, FAQs, links) in frontend code: write it to CMS fields. Only use CMS fields that already exist; if something would need a new field or section, write it to `state/owner-todo.md` instead. Built-in fallback text in code is only a safety net for when the CMS is down.
-- Besides articles, Instagram posts, uploads and accent fixes: at most 3 other CMS writes (course, page, profile edits) and 2 commits per run. Quality over volume.
+- Besides articles, Instagram posts, uploads and accent fixes: at most 3 other CMS writes (course, page, profile edits) and 2 commits per run. Internal links suggested by `links.mjs` are separate: up to 6 posts per run, at most 2 new links per post, inside a sentence that already says it, anchor text that reads naturally (never a list of keyword links). Quality over volume.
 - If something looks wrong or risky, don't do it: write it to owner-todo.md instead.
