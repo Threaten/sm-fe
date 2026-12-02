@@ -3004,7 +3004,7 @@ legend,
   display: grid;
   gap: 1.35rem;
   /* Wide enough that the article fills the page instead of a narrow strip between empty margins. */
-  max-width: 64rem;
+  max-width: 56rem;
   margin-inline: auto;
   font-size: 1.1rem;
   line-height: 1.7;
