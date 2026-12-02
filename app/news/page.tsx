@@ -15,7 +15,12 @@ export default async function NewsPage() {
   return (
     <>
       <PageIntro intro={page.intro} number={pageNumber(settings.navigation, "/news")} />
-      <NewsList posts={posts} readMoreLabel={page.readMoreLabel} emptyLabel={page.emptyLabel} />
+      <NewsList
+        posts={posts}
+        readMoreLabel={page.readMoreLabel}
+        emptyLabel={page.emptyLabel}
+        featuredLabel={page.featuredLabel}
+      />
     </>
   );
 }

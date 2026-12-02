@@ -82,9 +82,18 @@ function withFallback<T>(value: unknown, base: T): T {
 const list = (items: unknown, key: string): string[] =>
   Array.isArray(items) ? items.map((item) => (typeof item === "string" ? item : item?.[key])).filter(Boolean) : [];
 
+/** A promotion whose end time has passed no longer applies: the regular price is shown again. */
+function activePromotion(doc: Doc): Pick<Course, "promotionPrice" | "promotionEndsAt"> {
+  const price = typeof doc.promotionPrice === "string" && doc.promotionPrice.trim() ? doc.promotionPrice : null;
+  const endsAt = price && typeof doc.promotionEndsAt === "string" ? doc.promotionEndsAt : null;
+  if (endsAt && Date.parse(endsAt) <= Date.now()) return { promotionPrice: null, promotionEndsAt: null };
+  return { promotionPrice: price, promotionEndsAt: endsAt };
+}
+
 function normalizeCourse(doc: Doc): Course {
   return {
     ...(doc as Course),
+    ...activePromotion(doc),
     id: doc.id ? String(doc.id) : undefined,
     image: toImage(doc.image),
     seo: toSeo(doc.seo),

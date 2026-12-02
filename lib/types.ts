@@ -38,6 +38,8 @@ export type Course = {
   schedule: string;
   price: string;
   promotionPrice?: string | null;
+  /** ISO time the promotion ends (CMS "Promotion ends at"). Optional; the course page counts down to it. */
+  promotionEndsAt?: string | null;
   /** Longer introduction for the "About this course" section. Optional. */
   description?: string | null;
   /** Day-by-day rows for the "Course details" section. Optional; hidden when empty. No label → numbered automatically. */
@@ -106,6 +108,8 @@ export type NewsPost = {
   excerpt: string;
   image: Image;
   imageCaption?: string | null;
+  /** Marked "Featured post" in the CMS: shown first on the News page. At most one post. */
+  featured?: boolean | null;
   /** Left out of list requests; only the detail page loads it. */
   content?: RichText;
   seo?: Seo;
@@ -223,6 +227,13 @@ export type CoursesPage = {
     syllabusTitle: string;
     syllabusCopy: string;
     intakeLabel: string;
+    promotionLabel: string;
+    savingLabel: string;
+    promotionEndsLabel: string;
+    countdownDays: string;
+    countdownHours: string;
+    countdownMinutes: string;
+    countdownSeconds: string;
   };  seo?: Seo;
 };
 
@@ -255,6 +266,7 @@ export type NewsPage = {
   intro: PageIntro;
   readMoreLabel: string;
   emptyLabel: string;
+  featuredLabel: string;
   detail: { backLabel: string; publishedLabel: string; moreTitle: string };  seo?: Seo;
 };
 

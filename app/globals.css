@@ -1803,7 +1803,7 @@ legend,
 
 .enroll {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(18rem, 0.9fr);
   align-items: end;
   gap: 2rem;
   padding: clamp(3rem, 6vw, 5rem) var(--gutter);
@@ -1821,17 +1821,110 @@ legend,
 .enroll-schedule {
   line-height: 1.6;
 }
+.enroll-info {
+  display: grid;
+  gap: 1.25rem;
+}
 .enroll-meta {
   display: grid;
   gap: 0.4rem;
+  opacity: 0.85;
+}
+.enroll-offer {
+  display: grid;
+  gap: 0.75rem;
 }
 .enroll .button-solid {
+  justify-content: center;
+  background: var(--white);
+  color: var(--black);
+}
+.enroll .button-solid:hover {
   background: var(--red);
   color: var(--white);
 }
-.enroll .button-solid:hover {
+
+/* Course price as an offer: promotion price first and large, the saving, then the countdown. */
+.offer {
+  display: grid;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  border: 1px solid color-mix(in oklch, var(--white), transparent 75%);
+  border-radius: var(--radius);
+}
+.offer-promo {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--white);
+}
+.offer-label {
+  font-size: var(--text-label);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.offer-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+.offer-price strong {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.offer-price del {
+  font-size: var(--text-lead);
+  opacity: 0.7;
+}
+.offer-saving {
+  justify-self: start;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
   background: var(--white);
-  color: var(--black);
+  color: var(--red);
+  font-size: var(--text-small);
+  font-weight: 800;
+}
+.offer-countdown {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in oklch, var(--white), transparent 60%);
+}
+.offer-countdown p {
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+.offer-countdown ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.offer-countdown li {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 0.55rem 0.25rem;
+  border-radius: var(--radius);
+  background: var(--black);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.offer-countdown li span {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Team ---------- */
@@ -2665,6 +2758,22 @@ legend,
   gap: 1.5rem;
   justify-items: start;
 }
+.news-lead-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.news-featured-tag {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--black);
+  font-size: var(--text-label);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .news-lead-copy h2 a:hover {
   text-decoration: underline;
   text-decoration-thickness: 0.08em;
@@ -2891,6 +3000,9 @@ legend,
   }
   .enroll {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .enroll-offer {
+    grid-column: 1 / -1;
   }
 }
 

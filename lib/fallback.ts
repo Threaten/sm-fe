@@ -272,6 +272,13 @@ export const coursesPage: CoursesPage = {
     syllabusTitle: "Bạn sẽ học",
     syllabusCopy: "Mỗi khóa học kết hợp kiến thức nền tảng, hướng dẫn trực tiếp và thực hành liên tục.",
     intakeLabel: "Lịch khai giảng",
+    promotionLabel: "Học phí ưu đãi",
+    savingLabel: "Tiết kiệm",
+    promotionEndsLabel: "Ưu đãi kết thúc sau",
+    countdownDays: "Ngày",
+    countdownHours: "Giờ",
+    countdownMinutes: "Phút",
+    countdownSeconds: "Giây",
   },
 };
 
@@ -324,6 +331,7 @@ export const newsPage: NewsPage = {
   },
   readMoreLabel: "Đọc tiếp",
   emptyLabel: "Chưa có bài viết nào. Quay lại sau nhé.",
+  featuredLabel: "Nổi bật",
   detail: { backLabel: "Tất cả tin tức", publishedLabel: "Đăng ngày", moreTitle: "Tin khác" },
 };
 
