@@ -2998,6 +2998,21 @@ legend,
   max-height: min(calc(100svh - 10rem), 36rem);
 }
 
+/* Desktop: the image fills the grey panel, which is as tall as the title column, so neither side is left empty. */
+@media (min-width: 821px) {
+  .news-hero .course-hero-image {
+    padding: 0;
+  }
+  .news-hero .course-hero-image img {
+    position: absolute;
+    inset: clamp(1.5rem, 3vw, 2.5rem);
+    width: calc(100% - 2 * clamp(1.5rem, 3vw, 2.5rem));
+    height: calc(100% - 2 * clamp(1.5rem, 3vw, 2.5rem));
+    max-height: none;
+    object-fit: contain;
+  }
+}
+
 .news-body {
   padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) clamp(3rem, 6vw, 5rem);
 }
