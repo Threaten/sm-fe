@@ -2978,9 +2978,8 @@ legend,
   text-transform: uppercase;
 }
 
-/* News hero: as tall as its image, not a full screen, so the title is not pushed down under empty space. */
 .news-hero {
-  min-height: 0;
+  min-height: min(calc(100svh - 4.5rem), 48rem);
 }
 .news-hero .course-hero-copy .label {
   opacity: 0.85;
@@ -2995,11 +2994,11 @@ legend,
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: min(calc(100svh - 10rem), 36rem);
+  max-height: calc(100svh - 10rem);
 }
 
 .news-body {
-  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+  padding: var(--section) var(--gutter);
 }
 .prose {
   display: grid;
@@ -3083,7 +3082,7 @@ legend,
 }
 
 .news-more {
-  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-top: var(--section);
   border-top: 0.75rem solid var(--black);
 }
 .news-more h2 {
