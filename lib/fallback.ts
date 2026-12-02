@@ -274,11 +274,13 @@ export const coursesPage: CoursesPage = {
     intakeLabel: "Lịch khai giảng",
     promotionLabel: "Học phí ưu đãi",
     savingLabel: "Tiết kiệm",
+    scheduleLabel: "Lịch học",
+    locationLabel: "Địa điểm",
     promotionEndsLabel: "Ưu đãi kết thúc sau",
-    countdownDays: "Ngày",
-    countdownHours: "Giờ",
-    countdownMinutes: "Phút",
-    countdownSeconds: "Giây",
+    countdownDays: "ngày",
+    countdownHours: "giờ",
+    countdownMinutes: "phút",
+    countdownSeconds: "giây",
   },
 };
 

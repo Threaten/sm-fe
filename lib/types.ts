@@ -227,6 +227,8 @@ export type CoursesPage = {
     syllabusTitle: string;
     syllabusCopy: string;
     intakeLabel: string;
+    scheduleLabel: string;
+    locationLabel: string;
     promotionLabel: string;
     savingLabel: string;
     promotionEndsLabel: string;

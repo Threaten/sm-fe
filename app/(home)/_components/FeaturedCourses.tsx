@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Price } from "@/components/Price";
+import { CoursePrice } from "@/components/CoursePrice";
 import type { Course, CoursesPage, HomePage } from "@/lib/types";
 
 export function FeaturedCourses({
@@ -38,7 +38,12 @@ export function FeaturedCourses({
               </span>
               <span className="course-index-meta">
                 <small>{labels.tuitionLabel}</small>
-                <Price price={course.price} promotionPrice={course.promotionPrice} />
+                <CoursePrice
+                  price={course.price}
+                  promotionPrice={course.promotionPrice}
+                  promotionEndsAt={course.promotionEndsAt}
+                  labels={labels}
+                />
               </span>
             </Link>
           </li>

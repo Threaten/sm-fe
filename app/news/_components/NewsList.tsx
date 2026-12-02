@@ -33,13 +33,17 @@ export function NewsList({
   return (
     <section className="news">
       {lead ? (
-        <article className={`news-lead accent-${lead.accent}`}>
+        <article className={`news-lead accent-${lead.accent}${featured ? " news-lead-featured" : ""}`}>
+          {featured && featuredLabel ? (
+            <span className="news-featured-sticker" aria-hidden="true">
+              {featuredLabel}
+            </span>
+          ) : null}
           <figure className="tape news-lead-image">
             <img src={lead.image.url} alt={lead.image.alt} />
           </figure>
           <div className="news-lead-copy">
             <div className="news-lead-meta">
-              {featured && featuredLabel ? <span className="news-featured-tag">{featuredLabel}</span> : null}
               <time className="label" dateTime={lead.publishedAt}>
                 {formatDate(lead.publishedAt)}
               </time>

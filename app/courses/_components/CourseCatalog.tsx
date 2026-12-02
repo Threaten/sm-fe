@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Price } from "@/components/Price";
+import { CoursePrice } from "@/components/CoursePrice";
 import type { Course, CoursesPage } from "@/lib/types";
 
 export function CourseCatalog({
@@ -50,7 +50,12 @@ export function CourseCatalog({
               <div>
                 <dt>{labels.tuitionLabel}</dt>
                 <dd>
-                  <Price price={course.price} promotionPrice={course.promotionPrice} />
+                  <CoursePrice
+                  price={course.price}
+                  promotionPrice={course.promotionPrice}
+                  promotionEndsAt={course.promotionEndsAt}
+                  labels={labels}
+                />
                 </dd>
               </div>
             </dl>
