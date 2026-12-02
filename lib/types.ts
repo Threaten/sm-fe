@@ -46,11 +46,15 @@ export type Course = {
   details?: { label?: string | null; value: string }[];
   /** What students walk away with. Optional; the section is hidden when empty. */
   outcomes?: { title: string; description?: string | null }[];
-  syllabus: { section?: string | null; label?: string | null; title: string; description?: string | null }[];
+  /** Stages ("Giai đoạn 1") of lessons ("Buổi 1"). One unlabelled stage when the course has none. */
+  syllabus: SyllabusStage[];
   /** Photos and clips from real classes, in CMS order. Optional; the section is hidden when empty. */
   classMedia?: ClassMediaItem[];
   seo?: Seo;
 };
+
+export type SyllabusLesson = { label?: string | null; title: string; description?: string | null };
+export type SyllabusStage = { label?: string | null; title?: string | null; lessons: SyllabusLesson[] };
 
 /** One entry of a course's class gallery: either a photo or a video. */
 export type ClassMediaItem =

@@ -1706,23 +1706,33 @@ legend,
   display: grid;
   gap: clamp(2.5rem, 5vw, 4rem);
 }
-.syllabus-part-title {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
+/* Stage heading: a small red tag ("Giai đoạn 1") above a large title ("Khám phá nghề & Xây dựng nền tảng"). */
+.syllabus-part-head {
+  display: grid;
+  gap: 0.5rem;
   margin-bottom: 1rem;
-  font-size: clamp(1.35rem, 2.4vw, 2rem);
+}
+.syllabus-part-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--text-small);
   font-weight: 800;
-  line-height: 1.1;
+  letter-spacing: 0.08em;
+  color: var(--red);
   text-transform: uppercase;
 }
-.syllabus-part-title::before {
+.syllabus-part-label::before {
   content: "";
   flex: none;
-  width: 0.7em;
-  height: 0.7em;
+  width: 0.75em;
+  height: 0.75em;
   background: var(--red);
-  transform: translateY(0.05em);
+}
+.syllabus-part-title {
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
 }
 /* Lessons with custom labels ("Buổi 1"): the label sits above the title, full width. */
 .accordion.accordion-labelled summary,

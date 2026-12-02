@@ -108,11 +108,13 @@ export function course(item: Course, siteUrl: string): Thing {
     teaches: item.outcomes?.length ? item.outcomes.map((outcome) => outcome.title) : undefined,
     provider: { "@id": organizationId(siteUrl) },
     syllabusSections: item.syllabus.length
-      ? item.syllabus.map((section) => ({
-          "@type": "Syllabus",
-          name: section.title,
-          description: section.description || undefined,
-        }))
+      ? item.syllabus.flatMap((stage) =>
+          stage.lessons.map((lesson) => ({
+            "@type": "Syllabus",
+            name: lesson.label ? `${lesson.label}: ${lesson.title}` : lesson.title,
+            description: lesson.description || undefined,
+          })),
+        )
       : undefined,
     offers: {
       "@type": "Offer",

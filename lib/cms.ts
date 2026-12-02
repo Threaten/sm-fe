@@ -19,6 +19,8 @@ import type {
   Service,
   ServicesPage,
   SiteSettings,
+  SyllabusLesson,
+  SyllabusStage,
   StaffMember,
   TeamPage,
   Video,
@@ -100,9 +102,32 @@ function normalizeCourse(doc: Doc): Course {
     description: typeof doc.description === "string" && doc.description.trim() ? doc.description : null,
     details: Array.isArray(doc.details) ? doc.details.filter((item: Doc) => typeof item?.value === "string" && item.value.trim()) : [],
     outcomes: Array.isArray(doc.outcomes) ? doc.outcomes.filter((item: Doc) => item?.title) : [],
-    syllabus: Array.isArray(doc.syllabus) ? doc.syllabus.filter((item: Doc) => item?.title) : [],
+    syllabus: toSyllabus(doc.syllabus),
     classMedia: Array.isArray(doc.classMedia) ? doc.classMedia.map(toClassMedia).filter((item: ClassMediaItem | null): item is ClassMediaItem => item !== null) : [],
   };
+}
+
+const text = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : null);
+
+/**
+ * Stages of lessons. Also reads the older flat list (lessons, some starting a "section"),
+ * so the page keeps working until the database is migrated.
+ */
+function toSyllabus(rows: unknown): SyllabusStage[] {
+  if (!Array.isArray(rows)) return [];
+  const stages: SyllabusStage[] = [];
+  for (const row of rows as Doc[]) {
+    if (Array.isArray(row?.lessons)) {
+      stages.push({ label: text(row.label), title: text(row.title), lessons: row.lessons });
+    } else if (row?.title) {
+      const section = text(row.section);
+      if (section || !stages.length) stages.push({ label: section, title: null, lessons: [] });
+      stages[stages.length - 1].lessons.push(row as SyllabusLesson);
+    }
+  }
+  return stages
+    .map((stage) => ({ ...stage, lessons: stage.lessons.filter((lesson) => text(lesson?.title)) }))
+    .filter((stage) => stage.lessons.length);
 }
 
 /** A class gallery row: a polymorphic upload `{ relationTo, value }` plus an optional caption. */
