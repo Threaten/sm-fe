@@ -22,6 +22,8 @@ export function CourseSyllabus({ course, labels }: { course: Course; labels: Cou
   const groups = groupLessons(course.syllabus);
   const sectioned = groups.some((group) => group.title);
   const Heading = sectioned ? "h4" : "h3";
+  // Custom labels ("Buổi 1") can be any length, so they sit above the title instead of in the number column.
+  const labelled = course.syllabus.some((lesson) => lesson.label?.trim());
 
   return (
     <section className="syllabus">
@@ -34,9 +36,9 @@ export function CourseSyllabus({ course, labels }: { course: Course; labels: Cou
         {groups.map((group, groupIndex) => (
           <div key={`${groupIndex}-${group.title ?? ""}`} className="syllabus-part">
             {group.title && <h3 className="syllabus-part-title">{group.title}</h3>}
-            <div className="accordion">
+            <div className={labelled ? "accordion accordion-labelled" : "accordion"}>
               {group.lessons.map(({ lesson, index }) => {
-                const number = <span>{String(index + 1).padStart(2, "0")}</span>;
+                const number = <span>{lesson.label?.trim() || String(index + 1).padStart(2, "0")}</span>;
                 // A lesson only opens when it has something more to say.
                 return lesson.description ? (
                   <details key={`${index}-${lesson.title}`} open={index === 0}>

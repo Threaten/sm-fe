@@ -1724,6 +1724,15 @@ legend,
   background: var(--red);
   transform: translateY(0.05em);
 }
+/* Lessons with custom labels ("Buổi 1"): the label sits above the title, full width. */
+.accordion.accordion-labelled summary,
+.accordion.accordion-labelled .accordion-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.3rem;
+}
+.accordion-labelled .accordion-body {
+  padding-left: 0;
+}
 /* Consecutive course sections read as one flow, not separate blocks. */
 .course-section + .course-section,
 .course-section + .syllabus,
