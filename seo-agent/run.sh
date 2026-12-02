@@ -78,7 +78,7 @@ if [ "$MODE" = social ]; then
   prompt="$prompt
 
 ## This run: Instagram posts only
-Started because \`social.mjs list\` shows ${waiting} Instagram post(s) not used yet. Do only this: read \`state/journal.md\` and \`state/facts.md\`, then turn every waiting post into its own website post as \"Material from the academy's Instagram\" says (dated as on Instagram, media uploaded, \`social.mjs mark\`), re-check the red/black accent alternation, verify each post on the live site, resubmit the sitemap (\`gsc.mjs submit-sitemap\`), and append a short journal entry marked \"(instagram run)\". Skip everything else in \"Every run\" (rankings, audits, own articles, code): the nightly run does those."
+Started because \`social.mjs list\` shows ${waiting} Instagram post(s) not used yet. Do only this: read \`state/journal.md\` and \`state/facts.md\`, then turn every waiting post into its own website post as \"Material from the academy's Instagram\" says (dated as on Instagram, media uploaded, \`social.mjs mark\`), re-check the red/black accent alternation, verify each post on the live site, run \`fixinline.mjs check\` and fix what it lists, resubmit the sitemap (\`gsc.mjs submit-sitemap\`), and append a short journal entry marked \"(instagram run)\". Skip everything else in \"Every run\" (rankings, audits, own articles, code): the nightly run does those."
 fi
 
 cd "$FE_DIR"

@@ -58,7 +58,7 @@ Keyword → page map: `state/keyword-map.md` (one target page per search intent;
       Log own articles in the journal as "own article: <slug>" so the 2-day rhythm can be checked, and re-check the red/black accent alternation after publishing.
    e. Clean up old posts: SEO titles with emoji or ALL CAPS, meta descriptions that are keyword lists, missing internal links to course pages.
    f. Technical improvements in code: structured data, metadata, sitemap, canonical/hreflang, headings, performance, accessibility.
-4. Do the tasks. Verify each on the live site afterwards (audit.mjs page <url>).
+4. Do the tasks. Verify each on the live site afterwards (audit.mjs page <url>). Then run `node <tools>/fixinline.mjs check`: Markdown shown as plain text on a page ("**[Bar Skill](/courses/bar-skill)**") is a broken page. Fix each listed document with `fixinline.mjs fix <collection> <id> <state>/fix.json` and `payload.sh PATCH /api/<collection>/<id> <state>/fix.json` (these repairs don't count toward the CMS write limit).
 5. Append a short entry to `state/journal.md`: date, measurements, what you changed (URLs, commit hashes, CMS doc ids), what to do next. Keep it factual. Add anything only the owner can do to `state/owner-todo.md` (deduplicate; don't repeat items already listed).
 
 ## Material from the academy's Instagram (owner decision 2026-12-01)
