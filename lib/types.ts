@@ -46,7 +46,7 @@ export type Course = {
   details?: { label?: string | null; value: string }[];
   /** What students walk away with. Optional; the section is hidden when empty. */
   outcomes?: { title: string; description?: string | null }[];
-  syllabus: { title: string; description?: string | null }[];
+  syllabus: { section?: string | null; title: string; description?: string | null }[];
   /** Photos and clips from real classes, in CMS order. Optional; the section is hidden when empty. */
   classMedia?: ClassMediaItem[];
   seo?: Seo;

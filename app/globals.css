@@ -891,7 +891,9 @@ legend,
   color: var(--red);
 }
 .accordion summary h3,
-.accordion-row h3 {
+.accordion-row h3,
+.accordion summary h4,
+.accordion-row h4 {
   font-size: clamp(1.1rem, 1.6vw, 1.45rem);
   font-weight: 600;
 }
@@ -1698,6 +1700,29 @@ legend,
 }
 .syllabus-intro p:not(.label) {
   font-size: 1.1rem;
+}
+/* Syllabus split into sections: a bold uppercase title above each group of lessons. */
+.syllabus-parts {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+.syllabus-part-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.syllabus-part-title::before {
+  content: "";
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  background: var(--red);
+  transform: translateY(0.05em);
 }
 /* Consecutive course sections read as one flow, not separate blocks. */
 .course-section + .course-section,
