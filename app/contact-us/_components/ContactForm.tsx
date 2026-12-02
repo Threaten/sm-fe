@@ -1,9 +1,18 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import type { ContactPage, Course } from "@/lib/types";
+import { CoursePrice } from "@/components/CoursePrice";
+import type { ContactPage, Course, CoursesPage } from "@/lib/types";
 
-export function ContactForm({ courses, content }: { courses: Course[]; content: ContactPage["form"] }) {
+export function ContactForm({
+  courses,
+  content,
+  labels,
+}: {
+  courses: Course[];
+  content: ContactPage["form"];
+  labels: CoursesPage["detail"];
+}) {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
@@ -96,6 +105,15 @@ export function ContactForm({ courses, content }: { courses: Course[]; content: 
                   <b>{String(index + 1).padStart(2, "0")}</b>
                   <strong>{course.title}</strong>
                   <small>{course.duration}</small>
+                  <span className="course-option-price">
+                    <CoursePrice
+                      price={course.price}
+                      promotionPrice={course.promotionPrice}
+                      promotionEndsAt={course.promotionEndsAt}
+                      labels={labels}
+                      timer={false}
+                    />
+                  </span>
                 </label>
               ))}
             </div>

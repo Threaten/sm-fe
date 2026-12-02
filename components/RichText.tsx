@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { RichText as RichTextValue, RichTextNode } from "@/lib/types";
+import { videoSrc } from "@/lib/video";
 
 /* Lexical stores text styles as bit flags. */
 const BOLD = 1;
@@ -69,7 +70,7 @@ function renderNodes(nodes: RichTextNode[] = []): ReactNode[] {
               >
                 {/* .mov files are usually H.264 too; letting the browser try beats skipping them by type. */}
                 <source
-                  src={node.video.url}
+                  src={videoSrc(node.video.url, Boolean(node.video.poster?.url))}
                   {...(node.video.mimeType && node.video.mimeType !== "video/quicktime"
                     ? { type: node.video.mimeType }
                     : {})}

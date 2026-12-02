@@ -47,12 +47,15 @@ export function CoursePrice({
   promotionEndsAt,
   labels,
   variant = "inline",
+  timer = true,
 }: {
   price: string;
   promotionPrice?: string | null;
   promotionEndsAt?: string | null;
   labels: Labels;
   variant?: "inline" | "offer";
+  /** Show the time left (inline variant); off where space is tight. */
+  timer?: boolean;
 }) {
   const left = useRemaining(promotionPrice ? promotionEndsAt : null);
   const active = Boolean(promotionPrice) && left !== 0;
@@ -76,7 +79,7 @@ export function CoursePrice({
         <strong>{formatPrice(promotionPrice)}</strong>
         <del>{formatPrice(price)}</del>
         {percent > 0 && <span className="price-cut">-{percent}%</span>}
-        {timed && (
+        {timed && timer && (
           <span className="price-timer">
             {labels.promotionEndsLabel}{" "}
             <b>

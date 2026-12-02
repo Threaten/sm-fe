@@ -1,4 +1,5 @@
 import type { Course, CoursesPage } from "@/lib/types";
+import { videoSrc } from "@/lib/video";
 
 /** "Khoảnh khắc trong lớp": photos and clips from real classes. Hidden when the course has none. */
 export function CourseClassMedia({ course, labels }: { course: Course; labels: CoursesPage["detail"] }) {
@@ -25,7 +26,7 @@ export function CourseClassMedia({ course, labels }: { course: Course; labels: C
               >
                 {/* .mov files are usually H.264 too; letting the browser try beats skipping them by type. */}
                 <source
-                  src={item.video.url}
+                  src={videoSrc(item.video.url, Boolean(item.video.poster?.url))}
                   {...(item.video.mimeType && item.video.mimeType !== "video/quicktime"
                     ? { type: item.video.mimeType }
                     : {})}
