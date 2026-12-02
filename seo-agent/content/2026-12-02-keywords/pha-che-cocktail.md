@@ -36,7 +36,7 @@ Học pha chế để đi làm không chỉ là pha một ly ngon. Học viên h
 
 ## Lộ trình học pha chế cocktail tại Skill & Mix
 
-1. **[Bartender Cơ Bản](/courses/bartender-co-ban)** (15 buổi, khoảng 2 tháng): nền tảng về rượu, kỹ thuật, công thức và quy trình quầy bar. Lớp Thứ 2/4/6 từ 09:30 đến 12:30 hoặc Thứ 3/5/7 từ 13:00 đến 16:00.
+1. **[Bartender Cơ Bản](/courses/bartender-co-ban)** (15 buổi, khoảng 2 tháng): nền tảng về rượu, kỹ thuật, công thức và quy trình quầy bar. Ca sáng 09:30–12:30 hoặc ca chiều 13:00–16:00, Thứ 2/4/6 hoặc Thứ 3/5/7 tùy đợt khai giảng.
 2. **[Bar Skill](/courses/bar-skill)** (5 buổi): rèn tốc độ, độ chính xác và thao tác gọn gàng khi quầy đông khách.
 3. **[Flair Bartending](/courses/flair-bartending)** (8 buổi, 1 kèm 1): kỹ thuật biểu diễn với chai và dụng cụ cùng giảng viên Trí Dương.
 4. **[Bartender Nâng Cao](/courses/bartender-nang-cao)** (6 tuần): mixology, xây dựng menu signature và quản lý chi phí quầy bar.
