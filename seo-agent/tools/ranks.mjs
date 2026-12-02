@@ -3,11 +3,12 @@
 // Usage: node ranks.mjs            report + save today's snapshot to state/ranks.csv (once a day)
 //        node ranks.mjs history <keyword>   every saved snapshot of one keyword
 // Positions come from Search Console (last 7 days of data, which lags about 3 days).
-// A keyword is matched with and without accents, and "sài gòn" / "saigon" count as "tphcm".
+// A keyword is matched with and without accents, and "sài gòn" / "saigon" count as "tphcm". The ACCENT GAP
+// section then splits each pair again: Google ranks "học bartender" and "hoc bartender" separately.
 import fs from "node:fs";
 import path from "node:path";
 import { call, day, gscConfigured, GSC_SITE } from "./gsc-lib.mjs";
-import { STATE, fold, keywordTargets } from "./siteconf.mjs";
+import { SITE_URL, STATE, fold, keywordTargets } from "./siteconf.mjs";
 
 if (!gscConfigured()) {
   console.log("Search Console is not configured (GSC_KEY_FILE / GSC_SITE): no positions this run.");
@@ -16,10 +17,13 @@ if (!gscConfigured()) {
 
 const CSV = path.join(STATE, "ranks.csv");
 const HEADER = "date,keyword,position,impressions,clicks,page";
+// "/path" on the main site; "host/path" on another host of the same property (e.g. a branch subdomain).
+const MAIN_HOST = SITE_URL ? new URL(SITE_URL).hostname : "";
 const pathOf = (url) => {
   try {
     const u = new URL(url);
-    return u.pathname.replace(/\/$/, "") || "/";
+    const p = u.pathname.replace(/\/$/, "") || "/";
+    return !MAIN_HOST || u.hostname === MAIN_HOST ? p : `${u.hostname}${p === "/" ? "" : p}`;
   } catch {
     return url;
   }
@@ -39,10 +43,10 @@ async function window(fromOffset, toOffset) {
 }
 
 /** query rows → Map(folded query → { position (impression-weighted), impressions, clicks, page with most impressions }) */
-function byQuery(rows) {
+function byQuery(rows, key = fold) {
   const m = new Map();
   for (const r of rows) {
-    const q = fold(r.keys[0]);
+    const q = key(r.keys[0]);
     const e = m.get(q) ?? { impressions: 0, clicks: 0, weighted: 0, pages: new Map() };
     e.impressions += r.impressions;
     e.clicks += r.clicks;
@@ -117,6 +121,29 @@ const extra = [...m28.entries()]
 if (extra.length) {
   console.log(`\nOTHER SEARCHES NEAR PAGE 1 (28 days, not in keywords.txt):`);
   for (const [q, e] of extra) console.log(`  ${fmt(e.position)}  impr=${e.impressions}  ${q}  → ${e.page}`);
+}
+
+// The same searches typed with and without Vietnamese accents, measured apart (28 days): Google ranks them separately,
+// and the unaccented one is often far behind.
+const exact = (q) => String(q).toLowerCase().replace(/\s+/g, " ").trim();
+const bare = (q) => exact(q).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+const e28 = byQuery(month, exact);
+const gaps = [];
+const pairsSeen = new Set();
+for (const { keyword } of targets) {
+  const accented = exact(keyword);
+  const plain = bare(keyword);
+  if (accented === plain || pairsSeen.has(plain)) continue;
+  pairsSeen.add(plain);
+  const a = e28.get(accented), b = e28.get(plain);
+  if (!a && !b) continue;
+  const gap = a && b ? b.position - a.position : null;
+  const flag = !b ? "NO DATA without accents" : !a ? "NO DATA with accents" : gap > 5 ? `unaccented ${gap.toFixed(0)} places behind` : gap < -5 ? `accented ${(-gap).toFixed(0)} places behind` : "even";
+  gaps.push(`  ${fmt(a?.position ?? null)} / ${fmt(b?.position ?? null)}  impr ${a?.impressions ?? 0}/${b?.impressions ?? 0}  ${accented} | ${plain}  (${flag}${b?.page && a?.page && b.page !== a.page ? `; pages differ: ${a.page} vs ${b.page}` : ""})`);
+}
+if (gaps.length) {
+  console.log(`\nACCENT GAP (28 days; position with accents / without accents, impressions with/without):`);
+  gaps.forEach((l) => console.log(l));
 }
 
 // Save one snapshot per day.

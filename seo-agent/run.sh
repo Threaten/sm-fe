@@ -74,6 +74,13 @@ prompt="$(cat "$KIT/PROMPT.md")
 - State folder (journal, facts, keywords, notes): $HOME_DIR/state
 - Target keywords: ${keyword_count:-0} in $HOME_DIR/state/keywords.txt
 - Today: $(date +%F)"
+# What the agent has learned on earlier runs (it keeps this file itself; see "Getting better on your own" in PROMPT.md).
+if [ -s "$HOME_DIR/state/playbook.md" ]; then
+  prompt="$prompt
+
+## Your playbook (state/playbook.md, written by you on earlier runs; the rules above win if they disagree)
+$(head -c 12000 "$HOME_DIR/state/playbook.md")"
+fi
 if [ "$MODE" = social ]; then
   prompt="$prompt
 

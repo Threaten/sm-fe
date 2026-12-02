@@ -47,7 +47,8 @@ Keyword → page map: `state/keyword-map.md` (one target page per search intent;
    - CLOSE (positions 11-30): improve that target page first (title and description for clicks, a section that answers the search, FAQ, internal links). These move fastest.
    - NO IMPRESSIONS: the target page lacks the words or the links. Add the words where they read naturally, and links from related pages.
    - OTHER SEARCHES NEAR PAGE 1: real searches bringing impressions; add useful ones to keywords.txt with a target page.
-   Check what last runs changed against the positions since (`ranks.mjs history <keyword>`): keep doing what moved keywords up, stop what didn't, and say so in the journal.
+   - ACCENT GAP: the same search with and without accents ranked apart (see "Searches typed without accents").
+   Check what last runs changed against the positions since (`ranks.mjs history <keyword>`): keep doing what moved keywords up, stop what didn't, and say so in the journal. Log each new change in `state/experiments.md` (see "Getting better on your own").
 3. Pick the 1–3 highest-impact tasks that earlier runs have not just done. Rough priority:
    a. Anything broken: non-200 pages, noindex by mistake, missing titles/H1, pages missing from the sitemap, pages not indexed (`gsc.mjs coverage`, then act on the advice it prints; a page unknown to Google needs links from indexed pages and a sitemap resubmit).
    b. Pages with impressions but low CTR: rewrite `seo.title` / `seo.description` (title ≤ 60 chars, description 120–155 chars, keyword near the start, written for people).
@@ -60,6 +61,39 @@ Keyword → page map: `state/keyword-map.md` (one target page per search intent;
    f. Technical improvements in code: structured data, metadata, sitemap, canonical/hreflang, headings, performance, accessibility.
 4. Do the tasks. Verify each on the live site afterwards (audit.mjs page <url>). Then run `node <tools>/fixinline.mjs check`: Markdown shown as plain text on a page ("**[Bar Skill](/courses/bar-skill)**") is a broken page. Fix each listed document with `fixinline.mjs fix <collection> <id> <state>/fix.json` and `payload.sh PATCH /api/<collection>/<id> <state>/fix.json` (these repairs don't count toward the CMS write limit).
 5. Append a short entry to `state/journal.md`: date, measurements, what you changed (URLs, commit hashes, CMS doc ids), what to do next. Keep it factual. Add anything only the owner can do to `state/owner-todo.md` (deduplicate; don't repeat items already listed).
+
+## Getting better on your own (owner goal 2026-12-02: keep improving until every target is on page 1)
+You are expected to learn from your own results, not to repeat the same moves. Two files in the state folder are yours:
+- `state/experiments.md`: every change meant to move a ranking gets one line when you make it:
+  `- <date> | <page> | <keywords> | <what changed> | <what you expect> | open`. Titles, descriptions, new sections,
+  internal links, articles, slugs, structured data: all of it.
+- `state/playbook.md` (run.sh puts it into your prompt every night): what works for this site, with evidence. Keep it
+  under 80 lines, in three parts: "Works here" (tactic, keywords, positions before → after, dates), "Did not work",
+  and "Current priorities" (the 3–5 keyword clusters you are pushing now and the next move for each).
+Every Monday (or the first run after 7 days without one), before other work:
+1. Review every open experiment older than 10 days with `ranks.mjs history <keyword>` and `gsc.mjs pages`: mark it
+   `worked`, `no effect` or `worse`, with the numbers.
+2. Update the playbook: promote what worked, retire what did not, rewrite "Current priorities" from the ranks report
+   (CLOSE first, then accent gaps, then NO IMPRESSIONS clusters with the most search demand).
+3. Repeat what worked on the next keywords that fit it; if something made a page worse, undo it.
+4. Write one line in the journal: "weekly review: N experiments closed, playbook updated".
+The playbook never overrides the hard rules or the owner's decisions in this prompt. If you think a rule or a missing
+tool is holding the site back, write the idea with your evidence to `state/owner-todo.md` under "Agent proposals".
+
+## Searches typed without accents (owner report 2026-12-02)
+Many people type "hoc bartender tphcm", "hoc bartender co ban tphcm" without accents, and Google ranks those apart
+from the accented searches; ours are far behind there. `ranks.mjs` prints an ACCENT GAP section: work on the biggest
+gaps as experiments. White-hat levers only:
+- Slugs (URLs) are the one place unaccented words belong: new articles get slugs that are the unaccented main phrase
+  (`hoc-bartender-co-ban-tphcm-...`). Never change an existing slug (it breaks links and resets rankings); if you think
+  a course slug should change, propose it with a 301 redirect plan in owner-todo.md.
+- Make one page the clear answer for each pair (the same target for "học bartender tphcm" and "hoc bartender tphcm"),
+  and point internal links to it, so Google stops splitting the pair between pages ("pages differ" in the report).
+- Titles and descriptions that earn clicks for both forms (the main phrase at the start, a concrete fact: fee, 15 buổi,
+  học thử). Clicks from unaccented searches are what teach Google the page answers them.
+- Never write unaccented Vietnamese in visible text, alt text or headings: the formal register always uses accents.
+- Off-site places where people write without accents (Google Business Profile posts, Facebook/Instagram captions,
+  hashtags like #hocbartender) are the owner's: suggest them once in owner-todo.md.
 
 ## Material from the academy's Instagram (owner decision 2026-12-01)
 The owner's Mac fetches new Instagram posts once a day (caption, date, reel video and cover, every photo of a carousel) into
@@ -135,6 +169,13 @@ product topic, so the blog doesn't repeat itself.
 
 ## Learning from competitors (weekly)
 Competitors that rank for our keywords are listed in `state/competitors.txt`. The goal is to make our pages more useful than theirs, never to copy them.
+- Main rival (owner decision 2026-12-02): **ffgeducate.com**. Outranking it on every shared keyword is a standing
+  priority. In each weekly research run, `competitors.mjs page <url>` its pages that rank for our clusters (học
+  bartender, học pha chế, khóa học, học phí, flair, TP.HCM) and list, per cluster, what their page answers that ours
+  doesn't (topics, facts shown, length, structure, schema, internal links). Turn the gaps into experiments and keep
+  a "vs ffgeducate" line per cluster in `state/playbook.md` "Current priorities". Win only by being the better page:
+  same white-hat rules as for everyone; never mention, compare with or criticise them anywhere on our site or in
+  CMS text, never copy their text, and never act against their site (no reports, reviews or links about them).
 - If `state/competitors/report.md` is missing or older than 7 days: run `node <tools>/competitors.mjs fetch`, then `node <tools>/competitors.mjs report`, then Read `state/competitors/report.md`. The fetch takes several minutes (it waits between requests); if it is cut off, run it again: it continues where it stopped. On these research runs, make at most one site change.
 - Compare: length, topics they cover that we don't (their H2/H3 outlines), questions they answer, what they show (price, schedule, certificate, jobs, reviews, video), structured data.
 - Write the findings to `state/competitor-notes.md` (overwrite it each week): a short list of the gaps, ordered by impact, each turned into a concrete action for our site (which page, what to add, which keyword). Later runs work through this list.

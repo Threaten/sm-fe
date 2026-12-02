@@ -8,7 +8,8 @@ import fs from "node:fs";
 import { inline } from "./lexical-inline.mjs";
 import { conf } from "./siteconf.mjs";
 
-const COLLECTIONS = ["news", "courses", "staff", "services"];
+// Collections with rich text to check: RICH_COLLECTIONS in site.conf (space-separated).
+const COLLECTIONS = (conf.RICH_COLLECTIONS || "news courses staff services").split(/\s+/).filter(Boolean);
 const MARKDOWN = /\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*/;
 const API = (process.env.PAYLOAD_URL || conf.DEFAULT_PAYLOAD_URL).replace(/\/$/, "");
 
