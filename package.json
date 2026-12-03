@@ -8,10 +8,10 @@
     "start": "next start -p 3003"
   },
   "dependencies": {
-    "next": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "sharp": "^0.34.5"
+    "next": "^16.4.6",
+    "react": "^19.2.9",
+    "react-dom": "^19.2.9",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "latest",
