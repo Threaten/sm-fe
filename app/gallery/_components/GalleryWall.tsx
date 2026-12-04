@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/CmsImage";
 import { Lines } from "@/components/Lines";
 import type { GalleryItem } from "@/lib/types";
 
@@ -6,7 +7,7 @@ export function GalleryWall({ items, graffiti }: { items: GalleryItem[]; graffit
     <section className="gallery">
       {items.map((item, index) => (
         <figure key={`${item.image.url}-${index}`} className="gallery-item">
-          <img src={item.image.url} alt={item.image.alt} loading="lazy" />
+          <CmsImage image={item.image} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" />
           <figcaption>
             <span>{String(index + 1).padStart(2, "0")}</span>
             {item.caption}

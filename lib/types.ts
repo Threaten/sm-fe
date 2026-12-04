@@ -4,7 +4,8 @@
  * uploads become `Image`, single-field arrays become plain string lists.
  */
 
-export type Image = { url: string; alt: string };
+/** `width`/`height` come with CMS uploads and let the site serve resized copies (components/CmsImage.tsx). */
+export type Image = { url: string; alt: string; width?: number | null; height?: number | null };
 /** An uploaded video (Videos collection), as used in rich text. */
 export type Video = { url: string; title: string; mimeType?: string | null; poster?: Image | null };
 export type Accent = "red" | "black";

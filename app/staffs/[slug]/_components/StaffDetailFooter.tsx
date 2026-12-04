@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/CmsImage";
 import Link from "next/link";
 import type { StaffMember, TeamPage } from "@/lib/types";
 
@@ -6,7 +7,7 @@ export function StaffDetailFooter({ nextPerson, labels }: { nextPerson: StaffMem
     <section className="next-up">
       <p className="label">{labels.nextLabel}</p>
       <Link href={`/staffs/${nextPerson.slug}`}>
-        <img src={nextPerson.image.url} alt="" loading="lazy" />
+        <CmsImage image={nextPerson.image} alt="" sizes="128px" />
         <span>{nextPerson.name}</span>
       </Link>
     </section>

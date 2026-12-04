@@ -50,8 +50,10 @@ function absoluteUrl(url: string) {
 /** Turns a populated Payload upload into `{ url, alt }`. */
 function toImage(value: unknown, fallbackImage?: Image | null): Image {
   if (value && typeof value === "object" && "url" in value) {
-    const media = value as { url?: string; alt?: string };
-    if (media.url) return { url: absoluteUrl(media.url), alt: media.alt ?? "" };
+    const media = value as { url?: string; alt?: string; width?: number; height?: number };
+    if (media.url) {
+      return { url: absoluteUrl(media.url), alt: media.alt ?? "", width: media.width ?? null, height: media.height ?? null };
+    }
   }
   return fallbackImage ?? { url: "", alt: "" };
 }

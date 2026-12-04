@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/CmsImage";
 import { ArrowLink } from "@/components/ArrowLink";
 import { Lines } from "@/components/Lines";
 import { Starburst } from "@/components/Starburst";
@@ -21,10 +22,10 @@ export function HomeHero({ content }: { content: HomePage["hero"] }) {
       </p>
       <div className="hero-stage">
         <figure className="hero-photo hero-photo-left tape">
-          <img src={content.imageLeft.url} alt={content.imageLeft.alt} />
+          <CmsImage image={content.imageLeft} sizes="(max-width: 820px) 50vw, 25vw" priority />
         </figure>
         <figure className="hero-photo hero-photo-right tape">
-          <img src={content.imageRight.url} alt={content.imageRight.alt} />
+          <CmsImage image={content.imageRight} sizes="(max-width: 820px) 55vw, 28vw" priority />
         </figure>
         <Starburst text={content.burst} className="hero-burst" />
       </div>

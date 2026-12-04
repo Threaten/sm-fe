@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/CmsImage";
 import { Starburst } from "@/components/Starburst";
 import type { AboutPage } from "@/lib/types";
 
@@ -10,11 +11,11 @@ export function StoryCollage({ content }: { content: AboutPage["story"] }) {
         <p>{content.copy}</p>
       </div>
       <figure className="story-photo story-photo-one tape">
-        <img src={content.imageOne.url} alt={content.imageOne.alt} loading="lazy" />
+        <CmsImage image={content.imageOne} sizes="(max-width: 820px) 100vw, 50vw" />
         <figcaption>{content.imageOneCaption}</figcaption>
       </figure>
       <figure className="story-photo story-photo-two tape">
-        <img src={content.imageTwo.url} alt={content.imageTwo.alt} loading="lazy" />
+        <CmsImage image={content.imageTwo} sizes="(max-width: 820px) 100vw, 50vw" />
       </figure>
       <Starburst text={content.stamp} className="story-burst" />
     </section>

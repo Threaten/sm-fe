@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/CmsImage";
 import { ArrowLink } from "@/components/ArrowLink";
 import type { HomePage, StaffMember } from "@/lib/types";
 
@@ -15,7 +16,7 @@ export function FeaturedInstructor({
         <h2>{content.title}</h2>
       </div>
       <figure className="featured-instructor-portrait tape">
-        <img src={person.image.url} alt={person.image.alt} loading="lazy" />
+        <CmsImage image={person.image} sizes="(max-width: 480px) 100vw, 420px" />
         <figcaption>{person.note}</figcaption>
       </figure>
       <div className="featured-instructor-body">

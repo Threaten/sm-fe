@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/CmsImage";
 import Link from "next/link";
 import { CoursePrice } from "@/components/CoursePrice";
 import type { Course, CoursesPage } from "@/lib/types";
@@ -20,7 +21,7 @@ export function CourseCatalog({
               {String(index + 1).padStart(2, "0")}
             </span>
             <figure className="tape">
-              <img src={course.image.url} alt={course.image.alt} loading="lazy" />
+              <CmsImage image={course.image} sizes="(max-width: 820px) 100vw, 50vw" />
               <figcaption>{course.imageCaption}</figcaption>
             </figure>
             <span className="catalog-sticker" aria-hidden="true">

@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { preconnect } from "react-dom";
 import { EntryPopup } from "@/components/EntryPopup";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { backendUrl } from "@/lib/backend";
 import { getEntryPopup, getSiteSettings } from "@/lib/cms";
 import { APPLE_ICON_SIZE, ICON_SIZES } from "@/lib/icons";
 import { organization, website } from "@/lib/structuredData";
@@ -48,6 +50,8 @@ export async function generateViewport(): Promise<Viewport> {
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [settings, popup] = await Promise.all([getSiteSettings(), getEntryPopup()]);
   const { theme, seo } = settings;
+  // Videos stream straight from the CMS: open that connection early so the first one starts sooner.
+  if (backendUrl) preconnect(backendUrl);
 
   return (
     <html

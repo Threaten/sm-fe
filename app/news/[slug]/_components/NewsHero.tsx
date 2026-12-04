@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/CmsImage";
 import Link from "next/link";
 import { formatDate } from "@/lib/date";
 import type { NewsPage, NewsPost } from "@/lib/types";
@@ -16,7 +17,7 @@ export function NewsHero({ post, labels }: { post: NewsPost; labels: NewsPage["d
         <p className="course-hero-summary">{post.excerpt}</p>
       </div>
       <figure className="course-hero-image">
-        <img src={post.image.url} alt={post.image.alt} />
+        <CmsImage image={post.image} sizes="(max-width: 820px) 100vw, 50vw" priority />
         {post.imageCaption ? <figcaption>{post.imageCaption}</figcaption> : null}
       </figure>
     </section>

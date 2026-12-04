@@ -1,5 +1,6 @@
 "use client";
 
+import { CmsImage } from "@/components/CmsImage";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { EntryPopup as EntryPopupContent, Image } from "@/lib/types";
@@ -161,7 +162,7 @@ export function EntryPopup({ content }: { content: EntryPopupContent }) {
           <>
             {currentSlide.image ? (
               <figure>
-                <img src={currentSlide.image.url} alt={currentSlide.image.alt} />
+                <CmsImage image={currentSlide.image} sizes="(max-width: 900px) 100vw, 440px" priority />
               </figure>
             ) : null}
             <div className="entry-popup-content">

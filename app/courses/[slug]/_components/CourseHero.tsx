@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/CmsImage";
 import Link from "next/link";
 import { CoursePrice } from "@/components/CoursePrice";
 import type { Course, CoursesPage } from "@/lib/types";
@@ -47,7 +48,7 @@ export function CourseHero({
         </Link>
       </div>
       <figure className="course-hero-image">
-        <img src={course.image.url} alt={course.image.alt} />
+        <CmsImage image={course.image} sizes="(max-width: 820px) 100vw, 50vw" priority />
         <figcaption>{course.imageCaption}</figcaption>
       </figure>
     </section>

@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/CmsImage";
 import Link from "next/link";
 import type { StaffMember } from "@/lib/types";
 
@@ -8,7 +9,7 @@ export function StaffGrid({ staff, cardLinkLabel }: { staff: StaffMember[]; card
         <article key={person.slug} className="staff-card">
           <Link href={`/staffs/${person.slug}`}>
             <figure className="staff-card-photo">
-              <img src={person.image.url} alt={person.image.alt} loading="lazy" />
+              <CmsImage image={person.image} sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" />
               <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             </figure>
             <p className="label">{person.role}</p>

@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/CmsImage";
 import Link from "next/link";
 import { Lines } from "@/components/Lines";
 import type { StaffMember, TeamPage } from "@/lib/types";
@@ -24,7 +25,7 @@ export function StaffDetailHero({
         <h1>{person.name}</h1>
       </div>
       <figure className="profile-hero-portrait tape">
-        <img src={person.image.url} alt={person.image.alt} />
+        <CmsImage image={person.image} sizes="(max-width: 480px) 100vw, 400px" priority />
         <figcaption>{person.note}</figcaption>
       </figure>
       <p className="stamp profile-hero-stamp" aria-hidden="true">

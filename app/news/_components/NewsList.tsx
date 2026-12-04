@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/CmsImage";
 import Link from "next/link";
 import { formatDate } from "@/lib/date";
 import type { Accent, NewsPost } from "@/lib/types";
@@ -40,7 +41,7 @@ export function NewsList({
             </span>
           ) : null}
           <figure className="tape news-lead-image">
-            <img src={lead.image.url} alt={lead.image.alt} />
+            <CmsImage image={lead.image} sizes="(max-width: 820px) 100vw, 50vw" priority />
           </figure>
           <div className="news-lead-copy">
             <div className="news-lead-meta">
@@ -66,7 +67,7 @@ export function NewsList({
                 <time className="label" dateTime={post.publishedAt}>
                   {formatDate(post.publishedAt)}
                 </time>
-                <img src={post.image.url} alt={post.image.alt} loading="lazy" />
+                <CmsImage image={post.image} sizes="(max-width: 820px) 100vw, 33vw" />
                 <div className="news-index-copy">
                   <h3>{post.title}</h3>
                   <p>{post.excerpt}</p>

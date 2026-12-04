@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/CmsImage";
 import { ArrowLink } from "@/components/ArrowLink";
 import { Lines } from "@/components/Lines";
 import type { HomePage } from "@/lib/types";
@@ -6,7 +7,7 @@ export function HomeManifesto({ content }: { content: HomePage["manifesto"] }) {
   return (
     <section className="manifesto">
       <figure className="manifesto-photo">
-        <img src={content.image.url} alt={content.image.alt} loading="lazy" />
+        <CmsImage image={content.image} sizes="(max-width: 820px) 100vw, 50vw" />
         <span className="stamp" aria-hidden="true">
           <Lines text={content.stamp} />
         </span>

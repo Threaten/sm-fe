@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/CmsImage";
 import { ArrowLink } from "@/components/ArrowLink";
 import type { Service } from "@/lib/types";
 
@@ -7,7 +8,7 @@ export function ServiceList({ services, linkLabel }: { services: Service[]; link
       {services.map((service, index) => (
         <article key={service.title} className="service">
           <figure className="service-image">
-            <img src={service.image.url} alt={service.image.alt} loading="lazy" />
+            <CmsImage image={service.image} sizes="(max-width: 820px) 100vw, 60vw" />
           </figure>
           <span className="service-number" aria-hidden="true">
             {String(index + 1).padStart(2, "0")}

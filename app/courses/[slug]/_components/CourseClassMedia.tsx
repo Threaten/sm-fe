@@ -1,3 +1,4 @@
+import { CmsImage, cmsImageUrl } from "@/components/CmsImage";
 import type { Course, CoursesPage } from "@/lib/types";
 import { videoSrc } from "@/lib/video";
 
@@ -21,7 +22,7 @@ export function CourseClassMedia({ course, labels }: { course: Course; labels: C
                 controls
                 playsInline
                 preload="metadata"
-                poster={item.video.poster?.url || undefined}
+                poster={cmsImageUrl(item.video.poster, 1080)}
                 aria-label={item.video.title || undefined}
               >
                 {/* .mov files are usually H.264 too; letting the browser try beats skipping them by type. */}
@@ -33,7 +34,7 @@ export function CourseClassMedia({ course, labels }: { course: Course; labels: C
                 />
               </video>
             ) : (
-              <img src={item.image.url} alt={item.image.alt} loading="lazy" />
+              <CmsImage image={item.image} sizes="(max-width: 820px) 100vw, 40vw" />
             )}
             {item.caption ? <figcaption>{item.caption}</figcaption> : null}
           </figure>

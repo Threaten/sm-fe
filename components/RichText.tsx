@@ -1,3 +1,4 @@
+import { CmsImage, cmsImageUrl } from "@/components/CmsImage";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { RichText as RichTextValue, RichTextNode } from "@/lib/types";
@@ -69,7 +70,7 @@ function renderNodes(nodes: RichTextNode[] = []): ReactNode[] {
                 controls
                 playsInline
                 preload="metadata"
-                poster={node.video.poster?.url || undefined}
+                poster={cmsImageUrl(node.video.poster, 1080)}
                 aria-label={node.video.title || undefined}
               >
                 {/* .mov files are usually H.264 too; letting the browser try beats skipping them by type. */}
@@ -86,7 +87,7 @@ function renderNodes(nodes: RichTextNode[] = []): ReactNode[] {
         }
         return node.image ? (
           <figure key={key}>
-            <img src={node.image.url} alt={node.image.alt} loading="lazy" />
+            <CmsImage image={node.image} sizes="(max-width: 760px) 100vw, 704px" />
           </figure>
         ) : null;
       case "link":

@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/CmsImage";
 import Link from "next/link";
 import { CoursePrice } from "@/components/CoursePrice";
 import type { Course, CoursesPage, HomePage } from "@/lib/types";
@@ -26,7 +27,7 @@ export function FeaturedCourses({
             <Link href={`/courses/${course.slug}`}>
               <span className="course-index-number">{String(index + 1).padStart(2, "0")}</span>
               <span className="course-index-thumb">
-                <img src={course.image.url} alt={course.image.alt} loading="lazy" />
+                <CmsImage image={course.image} sizes="(max-width: 820px) 60vw, 30vw" />
               </span>
               <span className="course-index-title">
                 <strong>{course.title}</strong>
