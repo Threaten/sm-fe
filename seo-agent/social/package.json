@@ -4,6 +4,6 @@
   "type": "module",
   "description": "Daily Instagram fetch for the Skill & Mix SEO agent (runs on the owner's Mac).",
   "dependencies": {
-    "playwright": "latest"
+    "playwright": "^1.65.1"
   }
 }
