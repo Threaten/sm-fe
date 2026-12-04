@@ -1,3 +1,4 @@
+import { CmsImage, cmsImageUrl } from "@/components/CmsImage";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { RichText as RichTextValue, RichTextNode } from "@/lib/types";
@@ -11,11 +12,15 @@ const UNDERLINE = 8;
 
 /** Website paths for documents an editor links to inside the CMS. */
 const DOCUMENT_PATHS: Record<string, string> = { news: "/news", courses: "/courses", staff: "/staffs" };
+/** Documents without a page of their own: the link opens their list page */
+const LIST_PAGES: Record<string, string> = { services: "/services" };
 
 function linkHref(fields: RichTextNode["fields"]) {
-  if (fields?.linkType !== "internal") return fields?.url ?? "#";
+  // A typed address, or a page of the site picked from the list
+  if (fields?.linkType !== "internal") return fields?.url || (fields as { page?: string } | undefined)?.page || "#";
   const doc = fields.doc;
   const slug = doc?.value && typeof doc.value === "object" ? (doc.value as { slug?: string }).slug : undefined;
+  if (doc?.relationTo && LIST_PAGES[doc.relationTo]) return LIST_PAGES[doc.relationTo];
   const base = doc?.relationTo ? DOCUMENT_PATHS[doc.relationTo] : undefined;
   return base && slug ? `${base}/${slug}` : "#";
 }
@@ -65,7 +70,7 @@ function renderNodes(nodes: RichTextNode[] = []): ReactNode[] {
                 controls
                 playsInline
                 preload="metadata"
-                poster={node.video.poster?.url || undefined}
+                poster={cmsImageUrl(node.video.poster, 1080)}
                 aria-label={node.video.title || undefined}
               >
                 {/* .mov files are usually H.264 too; letting the browser try beats skipping them by type. */}
@@ -82,7 +87,7 @@ function renderNodes(nodes: RichTextNode[] = []): ReactNode[] {
         }
         return node.image ? (
           <figure key={key}>
-            <img src={node.image.url} alt={node.image.alt} loading="lazy" />
+            <CmsImage image={node.image} sizes="(max-width: 760px) 100vw, 704px" />
           </figure>
         ) : null;
       case "link":
