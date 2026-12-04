@@ -17,7 +17,11 @@ const LIST_PAGES: Record<string, string> = { services: "/services" };
 
 function linkHref(fields: RichTextNode["fields"]) {
   // A typed address, or a page of the site picked from the list
-  if (fields?.linkType !== "internal") return fields?.url || (fields as { page?: string } | undefined)?.page || "#";
+  if (fields?.linkType !== "internal") {
+    // The picked page wins: an address left at the editor's default "https://" goes nowhere
+    const page = (fields as { page?: string } | undefined)?.page;
+    return page || (fields?.url && fields.url !== "https://" ? fields.url : "#");
+  }
   const doc = fields.doc;
   const slug = doc?.value && typeof doc.value === "object" ? (doc.value as { slug?: string }).slug : undefined;
   if (doc?.relationTo && LIST_PAGES[doc.relationTo]) return LIST_PAGES[doc.relationTo];
