@@ -14,6 +14,8 @@ import type {
   Link,
   NewsPage,
   NewsPost,
+  PrivacyPage,
+  TermsPage,
   RichText,
   RichTextNode,
   Service,
@@ -335,6 +337,33 @@ export const getServicesPage = () => getGlobal<ServicesPage>("services-page", fa
 export const getNewsPage = () => getGlobal<NewsPage>("news-page", fallback.newsPage);
 export const getGalleryPage = () => getGlobal<GalleryPage>("gallery-page", fallback.galleryPage);
 export const getContactPage = () => getGlobal<ContactPage>("contact-page", fallback.contactPage);
+export const getPrivacyPage = () => getGlobal<PrivacyPage>("privacy-page", fallback.privacyPage);
+
+export const getTermsPage = () => getGlobal<TermsPage>("terms-page", fallback.termsPage);
+
+/** Addresses of the legal pages */
+export const PRIVACY_PATH = "/chinh-sach-bao-mat";
+export const TERMS_PATH = "/dieu-khoan-su-dung";
+
+/** A legal page exists once it has a heading and text */
+export const hasPrivacyPage = (page: PrivacyPage | TermsPage) => Boolean(page.intro.title?.trim() && page.content?.root);
+export const hasTermsPage = hasPrivacyPage;
+
+/** The company's filled-in lines, label and value, in order */
+export function companyLines(company: PrivacyPage["company"]): { label: string; value: string }[] {
+  if (!company) return [];
+  const rows: [string | null | undefined, string | null | undefined][] = [
+    [company.legalNameLabel, company.legalName],
+    [company.taxCodeLabel, company.taxCode],
+    [company.representativeLabel, company.representative],
+    [company.addressLabel, company.address],
+    [company.phoneLabel, company.phone],
+    [company.emailLabel, company.email],
+  ];
+  return rows
+    .filter(([, value]) => value?.trim())
+    .map(([label, value]) => ({ label: label?.trim() ?? "", value: value!.trim() }));
+}
 
 export async function getEntryPopup(): Promise<EntryPopup> {
   const value = await getGlobal("entry-popup", fallback.entryPopup);

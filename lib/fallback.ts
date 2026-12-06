@@ -6,6 +6,8 @@
 import type {
   AboutPage,
   ContactPage,
+  PrivacyPage,
+  TermsPage,
   Course,
   CoursesPage,
   EntryPopup,
@@ -349,6 +351,17 @@ export const galleryPage: GalleryPage = {
   },
   graffiti: "proof of\npractice",
   social: { copy: "More spills, drills, and questionable garnishes:" },
+};
+
+/** Nothing to show until the policy is written in the CMS: no page, no footer link, no consent line */
+export const privacyPage: PrivacyPage = {
+  intro: { eyebrow: "", title: "", copy: "", accent: "red" },
+  links: { linkLabel: "", consent: "", updatedLabel: "" },
+};
+
+export const termsPage: TermsPage = {
+  intro: { eyebrow: "", title: "", copy: "", accent: "red" },
+  linkLabel: "",
 };
 
 export const contactPage: ContactPage = {

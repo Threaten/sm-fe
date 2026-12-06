@@ -4,7 +4,17 @@ import { BrandMark } from "./BrandMark";
 import { Lines } from "./Lines";
 import { SocialLinks } from "./SocialLinks";
 
-export function SiteFooter({ settings }: { settings: SiteSettings }) {
+export function SiteFooter({
+  settings,
+  legalLinks = [],
+  company = [],
+}: {
+  settings: SiteSettings;
+  /** The privacy policy and terms of use, once written in the CMS */
+  legalLinks?: { href: string; label: string }[];
+  /** The academy's registered details, once filled in */
+  company?: { label: string; value: string }[];
+}) {
   const { footer, contact, socialLinks, navigation, headerCta, logo } = settings;
 
   return (
@@ -48,8 +58,20 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       </div>
       <div className="footer-base">
         <BrandMark logo={logo.imageOnDark ?? logo.image} inverse />
-        <p>{footer.copyright}</p>
+        <p>
+          {footer.copyright}
+          {legalLinks.map((link) => (
+            <Link key={link.href} className="footer-privacy" href={link.href}>
+              {link.label}
+            </Link>
+          ))}
+        </p>
       </div>
+      {company.length ? (
+        <p className="footer-company">
+          {company.map((line) => (line.label ? `${line.label}: ${line.value}` : line.value)).join(" · ")}
+        </p>
+      ) : null}
     </footer>
   );
 }

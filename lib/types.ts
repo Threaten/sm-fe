@@ -306,6 +306,55 @@ export type ContactPage = {
   };  seo?: Seo;
 };
 
+type Optional = string | null | undefined;
+
+/** The academy's legal details (CMS: Privacy policy → Company); each line shows once filled in */
+export type CompanyInfo = {
+  title?: Optional;
+  legalNameLabel?: Optional; legalName?: Optional;
+  taxCodeLabel?: Optional; taxCode?: Optional;
+  representativeLabel?: Optional; representative?: Optional;
+  addressLabel?: Optional; address?: Optional;
+  phoneLabel?: Optional; phone?: Optional;
+  emailLabel?: Optional; email?: Optional;
+};
+
+/** The form for data requests at the end of the policy (CMS: Privacy policy → Data request form) */
+export type DataRequestFormText = {
+  title?: Optional;
+  intro?: Optional;
+  nameLabel?: Optional;
+  phoneLabel?: Optional;
+  emailLabel?: Optional;
+  typeLabel?: Optional;
+  detailsLabel?: Optional;
+  types?: Partial<Record<"access" | "correct" | "delete" | "withdraw" | "other", Optional>> | null;
+  submitLabel?: Optional;
+  successText?: Optional;
+  errorText?: Optional;
+  requiredText?: Optional;
+};
+
+/** /chinh-sach-bao-mat (CMS: Privacy policy) and the consent line that links to it */
+export type PrivacyPage = {
+  intro: PageIntro;
+  content?: RichText;
+  updatedOn?: string | null;
+  links: { linkLabel: string; consent: string; updatedLabel: string };
+  requestForm?: DataRequestFormText | null;
+  company?: CompanyInfo | null;
+  seo?: Seo;
+};
+
+/** /dieu-khoan-su-dung (CMS: Terms of use) */
+export type TermsPage = {
+  intro: PageIntro;
+  content?: RichText;
+  updatedOn?: string | null;
+  linkLabel: string;
+  seo?: Seo;
+};
+
 export type PopupSlide = {
   active: boolean;
   displayMode: "image" | "video";

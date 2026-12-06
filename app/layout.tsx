@@ -5,7 +5,17 @@ import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { backendUrl } from "@/lib/backend";
-import { getEntryPopup, getSiteSettings } from "@/lib/cms";
+import {
+  companyLines,
+  getEntryPopup,
+  getPrivacyPage,
+  getSiteSettings,
+  getTermsPage,
+  hasPrivacyPage,
+  hasTermsPage,
+  PRIVACY_PATH,
+  TERMS_PATH,
+} from "@/lib/cms";
 import { APPLE_ICON_SIZE, ICON_SIZES } from "@/lib/icons";
 import { organization, website } from "@/lib/structuredData";
 import "./globals.css";
@@ -48,7 +58,16 @@ export async function generateViewport(): Promise<Viewport> {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [settings, popup] = await Promise.all([getSiteSettings(), getEntryPopup()]);
+  const [settings, popup, privacy, terms] = await Promise.all([
+    getSiteSettings(),
+    getEntryPopup(),
+    getPrivacyPage(),
+    getTermsPage(),
+  ]);
+  const legalLinks = [
+    ...(hasPrivacyPage(privacy) ? [{ href: PRIVACY_PATH, label: privacy.links.linkLabel || privacy.intro.title }] : []),
+    ...(hasTermsPage(terms) ? [{ href: TERMS_PATH, label: terms.linkLabel || terms.intro.title }] : []),
+  ];
   const { theme, seo } = settings;
   // Videos stream straight from the CMS: open that connection early so the first one starts sooner.
   if (backendUrl) preconnect(backendUrl);
@@ -80,7 +99,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
-        <SiteFooter settings={settings} />
+        <SiteFooter settings={settings} legalLinks={legalLinks} company={companyLines(privacy.company)} />
         <EntryPopup content={popup} />
       </body>
     </html>

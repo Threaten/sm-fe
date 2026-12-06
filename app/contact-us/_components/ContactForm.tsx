@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { CoursePrice } from "@/components/CoursePrice";
 import type { ContactPage, Course, CoursesPage } from "@/lib/types";
@@ -8,10 +9,13 @@ export function ContactForm({
   courses,
   content,
   labels,
+  privacy,
 }: {
   courses: Course[];
   content: ContactPage["form"];
   labels: CoursesPage["detail"];
+  /** The consent line and its link to the privacy policy; none until the policy is written */
+  privacy?: { consent: string; linkLabel: string; href: string } | null;
 }) {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -44,6 +48,8 @@ export function ContactForm({
       phone: String(formData.get("phone") ?? ""),
       message: String(formData.get("message") ?? ""),
       courses: courses.filter((course) => selected.includes(course.slug)).map((course) => course.id),
+      // Sent under the consent line: the CMS records the consent with its time and policy version
+      consent: { dataProcessing: Boolean(privacy) },
     };
 
     try {
@@ -127,6 +133,15 @@ export function ContactForm({
             {content.messageLabel}
             <textarea name="message" required rows={5} placeholder={content.messagePlaceholder} />
           </label>
+          {privacy ? (
+            <p className="form-consent">
+              {privacy.consent}{" "}
+              <Link href={privacy.href} target="_blank">
+                {privacy.linkLabel}
+              </Link>
+              .
+            </p>
+          ) : null}
           <button type="submit" className="button-solid" disabled={sending} aria-busy={sending}>
             {content.submitLabel}
             {sending ? <b className="spinner" aria-hidden="true" /> : null}
