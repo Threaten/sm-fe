@@ -9,3 +9,136 @@ khoá học bartender tphcm
 khóa học bartender tphcm
 học bartender
 hoc bartender
+
+# --- added 2026-12-06 (owner: "everything about học pha chế / học bartender, as many as possible"), from Google
+# autocomplete for Vietnam. "/news/<slug>" targets not yet published are planned articles in topics.md.
+# Brand + city, more phrasings
+học pha chế hcm | /
+học bartender hcm | /
+học pha chế sg | /
+học pha chế hồ chí minh | /
+học pha chế ở sài gòn | /
+lớp học pha chế cocktail | /courses
+lớp học bartender tại tphcm | /courses
+khóa học bartender tại tphcm | /courses
+khóa học pha chế tại tphcm | /courses
+các khóa học pha chế | /courses
+trung tâm dạy pha chế tại sài gòn | /
+trung tâm dạy học pha chế | /
+trung tâm học nghề pha chế | /
+trung tâm dạy nghề pha chế | /
+trường dạy nghề pha chế ở tphcm | /
+trường dạy pha chế tại tphcm | /
+các trường dạy pha chế ở tphcm | /
+học viện bartender | /
+dạy nghề bartender | /
+dạy học pha chế | /
+học nghề bartender | /courses/bartender-co-ban
+học nghề pha chế | /courses/bartender-co-ban
+học nghề pha chế rượu ở tphcm | /news/hoc-pha-che-cocktail-tai-sai-gon
+học làm bartender | /courses/bartender-co-ban
+học bartender chuyên nghiệp | /courses/bartender-co-ban
+học bartender cơ bản | /courses/bartender-co-ban
+học pha chế cơ bản | /courses/bartender-co-ban
+khóa học pha chế cơ bản | /courses/bartender-co-ban
+khóa học bartender pha chế rượu | /courses/bartender-co-ban
+khóa học pha chế bartender | /courses/bartender-co-ban
+học bartender pha chế rượu | /news/hoc-pha-che-cocktail-tai-sai-gon
+học pha chế cocktail tại tphcm | /news/hoc-pha-che-cocktail-tai-sai-gon
+học pha chế quán bar | /courses/bartender-co-ban
+học pha chế đồ uống tphcm | /courses
+khóa học pha chế đồ uống | /courses
+lớp học pha chế đồ uống tại tphcm | /courses
+đăng ký học pha chế | /contact-us
+# Fast, short, after work
+khóa học bartender ngắn hạn | /courses/mot-kem-mot
+khóa học pha chế ngắn hạn | /courses/mot-kem-mot
+khóa học pha chế cấp tốc | /courses/mot-kem-mot
+học pha chế cấp tốc | /courses/mot-kem-mot
+học pha chế buổi tối | /news/hoc-bartender-cho-nguoi-di-lam
+học bartender cho người đi làm | /news/hoc-bartender-cho-nguoi-di-lam
+# Fees, time, decision, conditions
+giá khóa học bartender | /news/hoc-phi-hoc-bartender-tai-tp-hcm
+khóa học bartender bao nhiêu tiền | /news/hoc-phi-hoc-bartender-tai-tp-hcm
+một khoá học bartender bao nhiêu tiền | /news/hoc-phi-hoc-bartender-tai-tp-hcm
+học phí bartender | /news/hoc-phi-hoc-bartender-tai-tp-hcm
+học bartender giá bao nhiêu | /news/hoc-phi-hoc-bartender-tai-tp-hcm
+học bartender tốn bao nhiêu tiền | /news/hoc-phi-hoc-bartender-tai-tp-hcm
+học nghề bartender bao nhiêu tiền | /news/hoc-phi-hoc-bartender-tai-tp-hcm
+học pha chế học phí bao nhiêu | /news/hoc-phi-hoc-bartender-tai-tp-hcm
+chi phí học nghề pha chế | /news/hoc-phi-hoc-bartender-tai-tp-hcm
+học bartender bao lâu | /news/hoc-bartender-mat-bao-lau-lo-trinh-tu-co-ban-den-nang-cao
+học pha chế bao lâu ra nghề | /news/hoc-bartender-mat-bao-lau-lo-trinh-tu-co-ban-den-nang-cao
+học pha chế có lâu không | /news/hoc-bartender-mat-bao-lau-lo-trinh-tu-co-ban-den-nang-cao
+có nên học pha chế không | /news/hoc-bartender-co-hop-voi-minh-khong
+có nên học nghề pha chế không | /news/hoc-bartender-co-hop-voi-minh-khong
+học bartender có khó không | /news/hoc-bartender-co-kho-khong
+học pha chế có khó không | /news/hoc-bartender-co-kho-khong
+học pha chế có dễ không | /news/hoc-bartender-co-kho-khong
+học bartender cần những gì | /news/bartender-chuyen-nghiep-can-hoc-nhung-gi
+học bartender có cần bằng cấp không | /news/hoc-bartender-can-gi
+học pha chế có cần bằng cấp | /news/hoc-bartender-can-gi
+muốn học bartender | /news/muon-tro-thanh-bartender-bat-dau-tu-dau
+học pha chế gồm những gì | /news/khoa-basic-bartender-hoc-nhung-gi
+học pha chế mở quán | /news/hoc-pha-che-de-mo-quan
+khoá học pha chế mở quán | /news/hoc-pha-che-de-mo-quan
+học pha chế kinh doanh | /news/hoc-pha-che-de-mo-quan
+học pha chế xong làm gì | /news/nghe-bartender-la-gi-cong-viec-ky-nang-va-co-hoi-nghe-nghiep
+học pha chế ra làm ở đâu | /news/nghe-bartender-la-gi-cong-viec-ky-nang-va-co-hoi-nghe-nghiep
+# Career
+nghề bartender | /news/nghe-bartender-la-gi-cong-viec-ky-nang-va-co-hoi-nghe-nghiep
+nghề bartender là gì | /news/nghe-bartender-la-gi-cong-viec-ky-nang-va-co-hoi-nghe-nghiep
+bartender là gì | /news/nghe-bartender-la-gi-cong-viec-ky-nang-va-co-hoi-nghe-nghiep
+nghề bartender lương bao nhiêu | /news/luong-bartender-bao-nhieu
+lương bartender | /news/luong-bartender-bao-nhieu
+nghề bartender ở việt nam | /news/nghe-bartender-la-gi-cong-viec-ky-nang-va-co-hoi-nghe-nghiep
+học nghề pha chế có tương lai không | /news/luong-bartender-bao-nhieu
+bartender học ngành gì | /news/bartender-hoc-nganh-gi
+bartender học trường nào | /news/bartender-hoc-nganh-gi
+trường đại học dạy bartender | /news/bartender-hoc-nganh-gi
+đồ nghề bartender | /news/dung-cu-pha-che-bartender
+dụng cụ pha chế cocktail | /news/dung-cu-pha-che-bartender
+ông tổ nghề bartender là ai | /news/lich-su-nghe-bartender
+# English for bartenders (the new course)
+tiếng anh cho bartender | /courses/tieng-anh-chuyen-nganh
+tiếng anh chuyên ngành pha chế | /courses/tieng-anh-chuyen-nganh
+tiếng anh giao tiếp nhà hàng khách sạn | /courses/tieng-anh-chuyen-nganh
+học pha chế tiếng anh là gì | /courses/tieng-anh-chuyen-nganh
+# Cocktail recipes: informational searches with big volume; each recipe article links to /courses/bartender-co-ban
+công thức cocktail | /news/cong-thuc-cocktail-co-ban
+công thức cocktail cơ bản | /news/cong-thuc-cocktail-co-ban
+công thức các loại cocktail classic | /news/5-cocktail-kinh-dien-nguoi-hoc-bartender-can-biet
+công thức cocktail đơn giản | /news/cong-thuc-cocktail-co-ban
+cách pha cocktail | /news/cong-thuc-cocktail-co-ban
+cách pha cocktail tại nhà | /news/cach-pha-cocktail-tai-nha
+cách pha cocktail đơn giản | /news/cach-pha-cocktail-tai-nha
+cách pha chế cocktail | /news/cach-pha-cocktail-tai-nha
+cách pha cocktail mojito | /news/cong-thuc-mojito
+công thức cocktail mojito | /news/cong-thuc-mojito
+cách pha cocktail margarita | /news/cong-thuc-margarita
+công thức cocktail margarita | /news/cong-thuc-margarita
+công thức cocktail negroni | /news/cocktail-series-negroni
+công thức cocktail old fashioned | /news/old-fashioned-cocktail
+công thức cocktail espresso martini | /news/cong-thuc-espresso-martini
+công thức cocktail aperol spritz | /news/cong-thuc-aperol-spritz
+công thức cocktail long island iced tea | /news/cong-thuc-long-island-iced-tea
+công thức cocktail pina colada | /news/cong-thuc-pina-colada
+công thức cocktail cosmopolitan | /news/cocktail-series-cosmopolitan
+công thức cocktail daiquiri | /news/cocktail-series-daiquiri
+công thức cocktail mai tai | /news/cong-thuc-mai-tai
+cách pha cocktail b52 | /news/cong-thuc-b52
+công thức cocktail tequila sunrise | /news/cong-thuc-tequila-sunrise
+công thức cocktail manhattan | /news/cong-thuc-manhattan
+công thức cocktail martini | /news/cong-thuc-martini
+công thức cocktail whisky | /news/cocktail-tu-whisky
+cách pha cocktail với vodka | /news/cocktail-tu-vodka
+cách pha cocktail với gin | /news/cocktail-tu-gin
+cách pha cocktail với rum | /news/cocktail-tu-rum
+công thức cocktail tequila | /news/cocktail-tu-tequila
+cách pha cocktail trái cây | /news/cocktail-trai-cay
+công thức cocktail không cồn | /news/mocktail-la-gi
+# English
+bartending school saigon | /
+bartender course ho chi minh city | /courses
+cocktail class saigon | /courses
+learn bartending vietnam | /courses

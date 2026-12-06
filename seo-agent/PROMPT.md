@@ -167,6 +167,18 @@ checkable knowledge of the trade; no topics that need facts we don't have. Mix s
 words) with in-depth ones (1,500–5,000 words). Alternate: one beginner topic, one career topic, one technique or
 product topic, so the blog doesn't repeat itself.
 
+Owner goal 2026-12-06 ("đẩy mạnh hết sức có thể"): every search about học pha chế / học bartender, as many as possible.
+`keywords.txt` grew to about 190 searches from Google's autocomplete (fees, time, difficulty, conditions, career, after-work
+classes, opening a bar, English for bartenders, and cocktail recipes, which have the largest volumes). Lines in topics.md
+under "Thêm 2026-12-06" come first and carry a planned slug (`/news/<slug> -> <course page>`): publish the article at
+exactly that slug so it matches the target in keywords.txt, and link the course page named after the arrow. Recipe
+articles: the recipe in a clear list (ingredients with ml, glass, ice, technique, garnish), then the technique and the
+common mistakes, then how the course teaches it; only standard, checkable recipes (IBA where one exists). Keep the
+rhythm at one own article every 2 days (owner, same day). Between articles, strengthen the money pages: each course page
+should answer, in its own text and FAQ, what people search before enrolling (học phí, mấy buổi, học có khó không, cần
+chuẩn bị gì, học xong làm gì), with facts from the CMS and facts.md only. Not ours: barista, cà phê, trà sữa, nước ép:
+never target them.
+
 ## Learning from competitors (weekly)
 Competitors that rank for our keywords are listed in `state/competitors.txt`. The goal is to make our pages more useful than theirs, never to copy them.
 - Main rival (owner decision 2026-12-02): **ffgeducate.com**. Outranking it on every shared keyword is a standing
