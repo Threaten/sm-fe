@@ -2,7 +2,8 @@
 # One agent run: update the repos, start Claude Code headless with PROMPT.md, keep a log.
 # Cron runs this nightly. Run it by hand any time: <agent home>/kit/run.sh
 # Pause: touch <agent home>/PAUSED     Resume: rm <agent home>/PAUSED   (home: DEFAULT_HOME in site.conf)
-# RUN_MODE=social: Instagram-only run, started hourly by cron; exits at once when no Instagram post is waiting.
+# RUN_MODE=social: social-posts-only run, started hourly by cron; exits at once when no post is waiting.
+# Posts come from meta-fetch.mjs (Graph API, when META_PAGE_TOKEN is set in env) or the owner's Mac (seo-agent/social).
 set -uo pipefail
 KIT="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 # shellcheck disable=SC1091
@@ -18,6 +19,7 @@ if ! command -v node >/dev/null && [ -s "$HOME/.nvm/nvm.sh" ]; then
 fi
 command -v node >/dev/null || { echo "node not found: run install.sh again from a normal login shell"; exit 1; }
 export CLAUDE_CODE_OAUTH_TOKEN GSC_KEY_FILE GSC_SITE
+export META_PAGE_ID="${META_PAGE_ID:-}" META_PAGE_TOKEN="${META_PAGE_TOKEN:-}" META_IG_ID="${META_IG_ID:-}" SOCIAL_VIDEOS="${SOCIAL_VIDEOS:-}"
 # Long tools (competitor fetch: several minutes) may run up to 10 minutes per command.
 export BASH_DEFAULT_TIMEOUT_MS=600000 BASH_MAX_TIMEOUT_MS=900000
 # Pro/Max subscription only: an API key in the environment would bill API credit instead.
@@ -25,6 +27,11 @@ unset ANTHROPIC_API_KEY
 
 [ -f "$HOME_DIR/PAUSED" ] && { echo "Paused ($HOME_DIR/PAUSED exists)."; exit 0; }
 MODE="${RUN_MODE:-full}"
+# New Facebook / Instagram posts through the Graph API (no AI, a few seconds); a failure is noted for the agent.
+if [ -n "${META_PAGE_TOKEN:-}" ]; then
+  mkdir -p "$HOME_DIR/state" "$HOME_DIR/logs"
+  flock -w 300 "$HOME_DIR/social.lock" node "$KIT/tools/meta-fetch.mjs" >>"$HOME_DIR/logs/meta-fetch.log" 2>&1 || true
+fi
 if [ "$MODE" = social ]; then
   waiting="$(node "$KIT/tools/social.mjs" list 2>/dev/null | sed -n 's/^\([0-9][0-9]*\) new of .*/\1/p')"
   [ "${waiting:-0}" -gt 0 ] || exit 0
@@ -84,8 +91,8 @@ fi
 if [ "$MODE" = social ]; then
   prompt="$prompt
 
-## This run: Instagram posts only
-Started because \`social.mjs list\` shows ${waiting} Instagram post(s) not used yet. Do only this: read \`state/journal.md\` and \`state/facts.md\`, then turn every waiting post into its own website post as \"Material from the academy's Instagram\" says (dated as on Instagram, media uploaded, \`social.mjs mark\`), re-check the red/black accent alternation, verify each post on the live site, run \`fixinline.mjs check\` and fix what it lists, resubmit the sitemap (\`gsc.mjs submit-sitemap\`), and append a short journal entry marked \"(instagram run)\". Skip everything else in \"Every run\" (rankings, audits, own articles, code): the nightly run does those."
+## This run: social posts only
+Started because \`social.mjs list\` shows ${waiting} post(s) not used yet. ${SOCIAL_RUN_PROMPT}"
 fi
 
 cd "$FE_DIR"
