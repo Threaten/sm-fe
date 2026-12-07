@@ -1,4 +1,4 @@
-# Daily Instagram fetch (runs on the owner's Mac)
+# Daily Instagram fetch (runs on the owner's Mac) -- retired 2026-12-08: the server now reads posts through the Graph API (tools/meta-fetch.mjs)
 
 Fetches new posts from instagram.com/skillandmix.academy once a day: caption, date, reel video and
 cover photo. No AI, no tokens. It copies them to the server (`~/.seo-agent/state/social/`), where the

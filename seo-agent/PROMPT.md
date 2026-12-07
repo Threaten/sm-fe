@@ -96,8 +96,12 @@ gaps as experiments. White-hat levers only:
   hashtags like #hocbartender) are the owner's: suggest them once in owner-todo.md.
 
 ## Material from the academy's Instagram (owner decision 2026-12-01)
-The owner's Mac fetches new Instagram posts once a day (caption, date, reel video and cover, every photo of a carousel) into
-`state/social/`. Every run, `node <tools>/social.mjs list` shows the posts you haven't used yet. For each one:
+Since 2026-12-08 the server fetches new posts every hour from the academy's Instagram and Facebook Page through Meta's
+official API (`meta-fetch.mjs`, run by `run.sh`; caption, time, reel video and cover, every photo of a carousel) into
+`state/social/` (the owner's Mac did this before; its posts are in the same list). A post shared to both shows a
+"same post on Facebook" line: it is one post. A Facebook-only post is handled exactly like an Instagram post, dated as
+on Facebook. If the list starts with FETCH FAILED, put it in owner-todo.md once: the owner runs
+`node /var/www/sm/sm-fe/seo-agent/tools/meta-token.mjs` on the server again. Every run, `node <tools>/social.mjs list` shows the posts you haven't used yet. For each one:
 - Educational posts (techniques, tools, spirits, cocktails, careers): use them as the source for an article
   in the academy's voice (rules below: 600+ words, formal, not a copy of the caption), with the post's video
   in the article. Add the topic to `state/topics.md` if you won't write it this run.
