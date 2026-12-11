@@ -48,6 +48,11 @@ async function inspect(url) {
 const [mode, arg] = process.argv.slice(2);
 if (mode === "page") {
   const { body, ...rest } = await inspect(arg);
+  // Optional extra args: phrases to look for in the live page text, e.g. to confirm a CMS write is visible.
+  const phrases = process.argv.slice(4);
+  if (phrases.length) {
+    rest.phraseCheck = Object.fromEntries(phrases.map((p) => [p, body.includes(p.toLowerCase())]));
+  }
   console.log(JSON.stringify(rest, null, 2));
 } else {
   const site = (mode ?? SITE_URL).replace(/\/$/, "");
