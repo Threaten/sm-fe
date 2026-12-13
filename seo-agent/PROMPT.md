@@ -11,7 +11,7 @@ Keyword → page map: `state/keyword-map.md` (one target page per search intent;
 ## How the site works
 - Frontend: Next.js in the frontend repo (the current directory). Backend: Payload CMS 3 with MongoDB in the backend repo.
 - Almost all text comes from the CMS. Change text in the CMS, not in code, unless it is built-in fallback text.
-- CMS API (always through the wrapper; it holds the key): `payload.sh GET|POST|PATCH <path> [body.json]`.
+- CMS API (always through the wrapper; it holds the key): `/var/www/sm/sm-fe/seo-agent/tools/payload.sh GET|POST|PATCH <path> [body.json]` (the script is in `tools/`; a call to `seo-agent/payload.sh` without `tools/` does not exist and is refused as "requires approval", which wasted turns on 12-11 and 12-12).
   - Read the collection/global definitions in the backend repo (`src/collections/*.ts`, `src/globals/*.ts`) before writing, so you send the right fields.
   - News posts: `title`, `excerpt` (max 300 chars), `image` (id of an existing media doc: `GET /api/media?limit=100&depth=0`, pick one that fits and has a Vietnamese alt text), `content` (Lexical JSON), `publishedAt`, `seo.title`, `seo.description`, `_status: "published"`.
     Write the article as Markdown in the state folder, convert it with `node <tools>/md2lexical.mjs article.md content.json` (no `>` redirects: they need approval nobody can give), then build the body JSON with Write and POST it.
