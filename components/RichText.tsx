@@ -2,7 +2,7 @@ import { CmsImage, cmsImageUrl } from "@/components/CmsImage";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { RichText as RichTextValue, RichTextNode } from "@/lib/types";
-import { TEXT_COLORS } from "@/lib/textColors";
+import { textColor } from "@/lib/textColors";
 import { videoSrc } from "@/lib/video";
 
 /* Lexical stores text styles as bit flags. */
@@ -37,8 +37,8 @@ function renderText(node: RichTextNode, key: number) {
   if (format & ITALIC) text = <em>{text}</em>;
   if (format & STRIKETHROUGH) text = <s>{text}</s>;
   if (format & UNDERLINE) text = <u>{text}</u>;
-  // Colour picked in the editor (only the key is stored)
-  const color = node.$?.color ? TEXT_COLORS[node.$.color] : undefined;
+  // Colour picked in the editor
+  const color = textColor(node.style);
   return (
     <span key={key} style={color ? { color } : undefined}>
       {text}

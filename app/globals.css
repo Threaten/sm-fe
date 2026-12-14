@@ -27,6 +27,7 @@
   --line-strong: color-mix(in oklch, var(--black), transparent 40%);
 
   --accent: var(--red);
+  --text-brand: var(--accent); /* brand red picked as a text colour in the CMS */
   --on-accent: var(--white);
   --contrast: var(--black);
   --focus: var(--red);

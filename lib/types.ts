@@ -84,8 +84,8 @@ export type RichTextNode = {
   type: string;
   children?: RichTextNode[];
   text?: string;
-  /** Text colour etc. from the editor: { color: "brand" } */
-  $?: { color?: string };
+  /** Inline style from the editor, e.g. "color: #1f4f8f" */
+  style?: string;
   format?: number | string;
   tag?: string;
   listType?: string;
