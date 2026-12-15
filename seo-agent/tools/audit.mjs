@@ -18,7 +18,9 @@ const strip = (s) => decode(s.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").tri
 
 async function inspect(url) {
   const started = Date.now();
-  const res = await fetch(url, { redirect: "manual", headers: { "user-agent": "SEOAgent/1.0" } });
+  // A unique query string skips the stale cached copy (the site serves old HTML for hours after a CMS write).
+  const fetchUrl = url + (url.includes("?") ? "&" : "?") + "fresh=" + Date.now();
+  const res = await fetch(fetchUrl, { redirect: "manual", headers: { "user-agent": "SEOAgent/1.0" } });
   const html = await res.text();
   const clean = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "");
   const main = (clean.match(/<main[\s\S]*?<\/main>/) ?? [clean])[0];
