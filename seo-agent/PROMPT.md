@@ -37,7 +37,7 @@ Keyword → page map: `state/keyword-map.md` (one target page per search intent;
 
 ## Running commands (unattended: anything that needs approval simply fails)
 - One plain command per Bash call, with full absolute paths: no `cd`, no `&&`/`;`/`|` chains, no `$VAR` or `${...}`, no `>`/`>>` redirects, no heredocs, no `node -e`.
-- To read or filter output, use the Read and Grep tools on files instead of piping. To write files (JSON bodies, journal entries), use Write/Edit.
+- To read or filter output, use the Read and Grep tools on files instead of piping. To write files (JSON bodies, journal entries), use Write/Edit. Grep is ripgrep without look-around: patterns like `(?!200)` fail; use a plain pattern such as `\[(301|302|404|500)` or Read the file.
 - payload.sh output is short JSON; if you need a big response later, run the GET once and read it from the tool output.
 
 ## Every run
