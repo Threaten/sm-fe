@@ -49,7 +49,9 @@ async function inspect(url) {
 
 const [mode, arg] = process.argv.slice(2);
 if (mode === "page") {
-  const { body, ...rest } = await inspect(arg);
+  // A bare path such as /courses is accepted too (it crashed with "Invalid URL" before).
+  const pageUrl = arg.startsWith("/") ? SITE_URL.replace(/\/$/, "") + arg : arg;
+  const { body, ...rest } = await inspect(pageUrl);
   // Optional extra args: phrases to look for in the live page text, e.g. to confirm a CMS write is visible.
   const phrases = process.argv.slice(4);
   if (phrases.length) {
