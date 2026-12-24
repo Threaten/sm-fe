@@ -25,6 +25,7 @@ const content = structuredClone(doc.content);
 let already = false;
 let done = false;
 const samples = [];
+const hints = [];
 const visit = (n) => {
   if (!n || !Array.isArray(n.children)) return;
   if (n.type === "link" && n.fields?.url === url) already = true;
@@ -32,6 +33,13 @@ const visit = (n) => {
   const kids = [];
   for (const c of n.children) {
     if (n.type === "paragraph" && c?.type === "text" && c.text.length > 20 && samples.length < 12) samples.push(c.text.slice(0, 90));
+    if (n.type === "paragraph" && c?.type === "text") {
+      // phrases around any word of the anchor, so the agent can copy an exact existing phrase
+      for (const w of anchor.toLowerCase().split(/\s+/).filter((x) => x.length > 3)) {
+        const j = c.text.toLowerCase().indexOf(w);
+        if (j >= 0 && hints.length < 8) hints.push(c.text.slice(Math.max(0, j - 25), j + w.length + 35));
+      }
+    }
     if (!done && n.type === "paragraph" && c?.type === "text" && c.text.toLowerCase().includes(anchor.toLowerCase())) {
       const i = c.text.toLowerCase().indexOf(anchor.toLowerCase());
       const f = c.format ?? 0;
@@ -58,6 +66,10 @@ if (!done) {
   console.log(`Anchor text "${anchor}" not found as plain paragraph text in ${slug}; pick a phrase that is in the post.`);
   console.log("Plain paragraph text found in this post (start of each text run; the anchor must sit inside one of these runs, not span bold/link boundaries or lists):");
   for (const s of samples) console.log("  - " + s);
+  if (hints.length) {
+    console.log("Exact snippets near words of your anchor (copy a phrase from these as the anchor):");
+    for (const h of hints) console.log("  ~ " + h);
+  }
   process.exit(1);
 }
 fs.writeFileSync(out, JSON.stringify({ content }));
