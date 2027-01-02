@@ -2,6 +2,7 @@
 // Adds ONE internal link to an existing news post: turns the first plain mention of the anchor text into a link.
 // Never rewrites other text, never links inside headings or existing links, skips posts that already link to the url.
 // Usage: node addlink.mjs <news-slug> "<anchor text exactly as written in the post>" <url-path> <out.json>
+//   The anchor may list alternatives separated by "|" (e.g. "học bartender|khóa học bartender|học pha chế"); the first found is linked.
 //   then: payload.sh PATCH /api/news/<id> <out.json>   (the id is printed). Counts as one of the 6 link posts per run.
 import fs from "node:fs";
 import { base, text } from "./lexical-inline.mjs";
@@ -21,9 +22,12 @@ if (!doc?.content?.root) {
   process.exit(1);
 }
 
+// several alternative anchors may be given separated by "|"; the first one found in the post is used
+const alts = anchor.split("|").map((x) => x.trim()).filter(Boolean);
 const content = structuredClone(doc.content);
 let already = false;
 let done = false;
+let used = "";
 const samples = [];
 const hints = [];
 const visit = (n) => {
@@ -35,20 +39,22 @@ const visit = (n) => {
     if (n.type === "paragraph" && c?.type === "text" && c.text.length > 20 && samples.length < 12) samples.push(c.text.slice(0, 90));
     if (n.type === "paragraph" && c?.type === "text") {
       // phrases around any word of the anchor, so the agent can copy an exact existing phrase
-      for (const w of anchor.toLowerCase().split(/\s+/).filter((x) => x.length > 3)) {
+      for (const w of anchor.toLowerCase().split(/[\s|]+/).filter((x) => x.length > 3)) {
         const j = c.text.toLowerCase().indexOf(w);
         if (j >= 0 && hints.length < 8) hints.push(c.text.slice(Math.max(0, j - 25), j + w.length + 35));
       }
     }
-    if (!done && n.type === "paragraph" && c?.type === "text" && c.text.toLowerCase().includes(anchor.toLowerCase())) {
-      const i = c.text.toLowerCase().indexOf(anchor.toLowerCase());
+    const alt = !done && n.type === "paragraph" && c?.type === "text" ? alts.find((a) => c.text.toLowerCase().includes(a.toLowerCase())) : undefined;
+    if (alt) {
+      const i = c.text.toLowerCase().indexOf(alt.toLowerCase());
       const f = c.format ?? 0;
       if (i > 0) kids.push(text(c.text.slice(0, i), f));
       // keep the post's own capitalisation of the phrase
-      kids.push({ ...base, type: "link", version: 3, fields: { linkType: "custom", url, newTab: false }, children: [text(c.text.slice(i, i + anchor.length), f)] });
-      const rest = c.text.slice(i + anchor.length);
+      kids.push({ ...base, type: "link", version: 3, fields: { linkType: "custom", url, newTab: false }, children: [text(c.text.slice(i, i + alt.length), f)] });
+      const rest = c.text.slice(i + alt.length);
       if (rest) kids.push(text(rest, f));
       done = true;
+      used = c.text.slice(i, i + alt.length);
     } else {
       visit(c);
       kids.push(c);
@@ -73,4 +79,4 @@ if (!done) {
   process.exit(1);
 }
 fs.writeFileSync(out, JSON.stringify({ content }));
-console.log(`id ${doc.id}: linked "${anchor}" -> ${url}; wrote ${out}. Next: payload.sh PATCH /api/news/${doc.id} ${out}`);
+console.log(`id ${doc.id}: linked "${used}" -> ${url}; wrote ${out}. Next: payload.sh PATCH /api/news/${doc.id} ${out}`);
